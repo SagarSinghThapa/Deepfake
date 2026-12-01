@@ -1,0 +1,19 @@
+{
+  "counts": {
+    "train": 6375,
+    "val": 1605,
+    "benchmark": 20
+  },
+  "class_balance": {
+    "train_real": 3187,
+    "train_ai": 3188,
+    "val_real": 803,
+    "val_ai": 802
+  },
+  "non_256_rgb": 0,
+  "exact_train_val": 0,
+  "exact_train_bench": 0,
+  "exact_val_bench": 0,
+  "dhash_train_val": 0,
+  "dhash_bench": 0
+}

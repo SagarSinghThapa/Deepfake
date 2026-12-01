@@ -24,3 +24,7 @@ yarn-error.log*
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Large Training Datasets
+dataset_v2/
+*.err.log

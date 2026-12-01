@@ -1,0 +1,35 @@
+DATA=D:\deepfake\dataset_v2 train=6375 val=1605
+ARCH={'name': 'v2', 'dropout': 0.3, 'widths': [32, 64, 128, 256], 'blocks_per_stage': 2, 'use_highpass': True} params=2,796,161 device=cuda
+RESUME: fresh start | next epoch=1 total_epochs=40
+Epoch 01/40 [107.8s] train 0.6988/0.5108 | val 0.6960/0.4972 (real 0.741 ai 0.253) | P 0.494 R 0.253 F1 0.335 | lr 0.001000 | best 0.4972@1 *
+  -> best checkpoint saved (epoch 1, val_acc 0.4972)
+Epoch 02/40 [47.8s] train 0.6949/0.5019 | val 0.7100/0.5128 (real 0.797 ai 0.228) | P 0.529 R 0.228 F1 0.319 | lr 0.000998 | best 0.5128@2 *
+  -> best checkpoint saved (epoch 2, val_acc 0.5128)
+Epoch 03/40 [49.1s] train 0.6933/0.5096 | val 0.7079/0.5358 (real 0.351 ai 0.721) | P 0.526 R 0.721 F1 0.608 | lr 0.000994 | best 0.5358@3 *
+  -> best checkpoint saved (epoch 3, val_acc 0.5358)
+Epoch 04/40 [50.6s] train 0.6928/0.5273 | val 0.7128/0.5109 (real 0.258 ai 0.764) | P 0.507 R 0.764 F1 0.610 | lr 0.000986 | best 0.5358@3
+Epoch 05/40 [51.1s] train 0.6920/0.5344 | val 0.6927/0.5271 (real 0.396 ai 0.658) | P 0.521 R 0.658 F1 0.582 | lr 0.000976 | best 0.5358@3
+Epoch 06/40 [51.4s] train 0.6910/0.5261 | val 0.7050/0.5115 (real 0.488 ai 0.535) | P 0.511 R 0.535 F1 0.522 | lr 0.000962 | best 0.5358@3
+Epoch 07/40 [51.4s] train 0.6903/0.5350 | val 0.7002/0.5259 (real 0.443 ai 0.609) | P 0.522 R 0.609 F1 0.562 | lr 0.000946 | best 0.5358@3
+Epoch 08/40 [51.7s] train 0.6900/0.5377 | val 0.7131/0.5514 (real 0.471 ai 0.632) | P 0.544 R 0.632 F1 0.585 | lr 0.000926 | best 0.5514@8 *
+  -> best checkpoint saved (epoch 8, val_acc 0.5514)
+Epoch 09/40 [52.0s] train 0.6910/0.5195 | val 0.7050/0.4673 (real 0.818 ai 0.116) | P 0.389 R 0.116 F1 0.179 | lr 0.000905 | best 0.5514@8
+Epoch 10/40 [52.2s] train 0.6903/0.5349 | val 0.6954/0.5171 (real 0.636 ai 0.398) | P 0.522 R 0.398 F1 0.452 | lr 0.000880 | best 0.5514@8
+Epoch 11/40 [52.0s] train 0.6905/0.5353 | val 0.7069/0.5502 (real 0.633 ai 0.468) | P 0.560 R 0.468 F1 0.509 | lr 0.000854 | best 0.5514@8
+Epoch 12/40 [52.5s] train 0.6896/0.5419 | val 0.6946/0.5433 (real 0.466 ai 0.621) | P 0.537 R 0.621 F1 0.576 | lr 0.000825 | best 0.5514@8
+Epoch 13/40 [53.1s] train 0.6858/0.5471 | val 0.6950/0.5408 (real 0.460 ai 0.622) | P 0.535 R 0.622 F1 0.575 | lr 0.000794 | best 0.5514@8
+Epoch 14/40 [53.6s] train 0.6865/0.5545 | val 0.7273/0.5452 (real 0.687 ai 0.403) | P 0.563 R 0.403 F1 0.469 | lr 0.000761 | best 0.5514@8
+Epoch 15/40 [53.6s] train 0.6895/0.5400 | val 0.6853/0.5526 (real 0.481 ai 0.625) | P 0.546 R 0.625 F1 0.583 | lr 0.000727 | best 0.5526@15 *
+  -> best checkpoint saved (epoch 15, val_acc 0.5526)
+Epoch 16/40 [53.5s] train 0.6839/0.5517 | val 0.6978/0.5184 (real 0.369 ai 0.668) | P 0.514 R 0.668 F1 0.581 | lr 0.000691 | best 0.5526@15
+Epoch 17/40 [52.6s] train 0.6841/0.5589 | val 0.6868/0.5558 (real 0.435 ai 0.677) | P 0.545 R 0.677 F1 0.604 | lr 0.000655 | best 0.5558@17 *
+  -> best checkpoint saved (epoch 17, val_acc 0.5558)
+Epoch 18/40 [52.3s] train 0.6816/0.5721 | val 0.6948/0.5626 (real 0.471 ai 0.655) | P 0.553 R 0.655 F1 0.599 | lr 0.000617 | best 0.5626@18 *
+  -> best checkpoint saved (epoch 18, val_acc 0.5626)
+Epoch 19/40 [52.4s] train 0.6853/0.5543 | val 0.6875/0.5757 (real 0.609 ai 0.542) | P 0.581 R 0.542 F1 0.561 | lr 0.000578 | best 0.5757@19 *
+  -> best checkpoint saved (epoch 19, val_acc 0.5757)
+Epoch 20/40 [52.4s] train 0.6747/0.5738 | val 0.6834/0.5664 (real 0.436 ai 0.697) | P 0.552 R 0.697 F1 0.616 | lr 0.000539 | best 0.5757@19
+
+STOP: not learning adequately at epoch 20 (best val acc 0.5757 < 0.6).
+
+DONE status=stopped_not_learning (best_val_acc=0.5757 < 0.6) best_epoch=19 best_val_acc=0.5757 history=D:\deepfake\results\cnn_training_history_v2.json

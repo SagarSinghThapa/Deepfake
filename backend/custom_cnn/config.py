@@ -6,8 +6,11 @@ BACKEND_DIR = os.path.join(BASE_DIR, "backend")
 
 # Dataset Directories
 DATASET_DIR = os.path.join(BASE_DIR, "dataset")
-TRAIN_DIR = os.path.join(DATASET_DIR, "training")
-VAL_DIR = os.path.join(DATASET_DIR, "validation")
+# Expanded, leakage-safe training corpus (built from 20 ProGAN categories and
+# verified to contain zero overlap with the held-out benchmark).
+DATASET_V2_DIR = os.path.join(BASE_DIR, "dataset_v2")
+TRAIN_DIR = os.path.join(DATASET_V2_DIR if os.path.isdir(DATASET_V2_DIR) else DATASET_DIR, "training")
+VAL_DIR = os.path.join(DATASET_V2_DIR if os.path.isdir(DATASET_V2_DIR) else DATASET_DIR, "validation")
 EVAL_DIR = DATASET_DIR  # held out dataset/real and dataset/ai
 
 # Weights and Results

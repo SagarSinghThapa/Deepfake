@@ -1,0 +1,41 @@
+{
+  "model": "CustomCNNV2 (full, 2 blocks/stage, 2,796,161 params, from scratch)",
+  "dataset": "dataset_v2 (training 6375, validation 1605)",
+  "precision": "bf16 autocast",
+  "epochs_run": 20,
+  "max_epochs": 40,
+  "status": "stopped_not_learning (best_val_acc=0.5757 < 0.6)",
+  "best_epoch": 19,
+  "best_val_accuracy": 0.5757,
+  "training_duration_seconds": 1093.19,
+  "best_epoch_metrics": {
+    "epoch": 19,
+    "train_loss": 0.6853,
+    "train_accuracy": 0.5543,
+    "val_loss": 0.6875,
+    "val_accuracy": 0.5757,
+    "val_real_accuracy": 0.609,
+    "val_ai_accuracy": 0.5424,
+    "precision": 0.5808,
+    "recall": 0.5424,
+    "f1": 0.5609,
+    "confusion_matrix": {
+      "tn": 489,
+      "fp": 314,
+      "fn": 367,
+      "tp": 435,
+      "matrix": [
+        [
+          489,
+          314
+        ],
+        [
+          367,
+          435
+        ]
+      ]
+    }
+  },
+  "threshold": 0.5,
+  "conclusion": "validation accuracy never exceeded 0.576 and the model alternated between real-biased and ai-biased collapse; not learning a reliable discriminative signal"
+}

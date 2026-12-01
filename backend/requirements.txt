@@ -4,7 +4,10 @@ pydantic>=2.0.0
 pillow>=10.0.0
 torch>=2.0.0
 torchvision>=0.15.0
-open-clip-torch>=2.24.0
+# Official OpenAI CLIP (ViT-L/14 backbone used by UniversalFakeDetect).
+# The PyPI package named "clip" is NOT the OpenAI implementation.
+clip @ git+https://github.com/openai/CLIP.git
+huggingface_hub>=0.23.0
 scikit-learn>=1.4.0
 numpy>=1.24.0
 python-multipart>=0.0.9

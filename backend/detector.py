@@ -5,8 +5,47 @@ from PIL import Image
 import torch
 import torch.nn as nn
 import clip
+import torchvision.transforms as transforms
 
 logger = logging.getLogger("deepvision.detector")
+
+# Official UniversalFakeDetect test-time normalisation constants
+# (the same values OpenAI CLIP uses: mean/std of the CLIP training set).
+CLIP_MEAN = [0.48145466, 0.4578275, 0.40821073]
+CLIP_STD = [0.26862954, 0.26130258, 0.27577711]
+CLIP_INPUT_RESOLUTION = 224
+
+
+class UnivFDReferencePreprocess:
+    """
+    Reference-exact UniversalFakeDetect inference transform.
+
+    The published evaluation code (WisconsinAIVision/UniversalFakeDetect,
+    validate.py) uses only ``CenterCrop(224)`` followed by CLIP normalisation.
+    It intentionally does *not* resize the whole image (the benchmark images
+    are 256x256, so a native 224x224 centre crop is taken).
+
+    For uploads whose shorter side is below 224 px we upscale just enough to
+    reach 224 px before cropping, so that Pillow's zero padding is never fed
+    to the model. Images >= 224 px follow the published protocol exactly.
+    """
+
+    def __init__(self, size: int = CLIP_INPUT_RESOLUTION):
+        self.size = size
+        self.normalise = transforms.Compose([
+            transforms.CenterCrop(size),
+            transforms.ToTensor(),
+            transforms.Normalize(mean=CLIP_MEAN, std=CLIP_STD),
+        ])
+
+    def __call__(self, image: Image.Image) -> torch.Tensor:
+        w, h = image.size
+        if min(w, h) < self.size:
+            scale = self.size / float(min(w, h))
+            image = image.resize((max(self.size, int(round(w * scale))),
+                                  max(self.size, int(round(h * scale)))),
+                                 interpolation=Image.BICUBIC)
+        return self.normalise(image)
 
 class UnivFDHead(nn.Module):
     """Linear classification head matching UniversalFakeDetect (Ojha et al., CVPR 2023)."""
@@ -24,9 +63,9 @@ class UniversalFakeDetector:
     Authors: Utkarsh Ojha, Yuheng Li, Yong Jae Lee
     
     Architecture:
-    Input Image -> Preprocessing (Bicubic Resize 224, Center Crop 224, Normalization)
+    Input Image -> Preprocessing (224x224 centre crop, CLIP normalisation)
                 -> CLIP ViT-L/14 visual encoder
-                -> 768-dim Visual feature representation
+                -> 768-dim Visual feature representation (no L2 normalisation, matching reference)
                 -> Pretrained Linear classification head (fc_weights.pth)
                 -> Scalar logit output
                 -> Sigmoid Model Score (0.0000 to 1.0000)
@@ -53,7 +92,8 @@ class UniversalFakeDetector:
         # 1. Load CLIP ViT-L/14 backbone
         try:
             logger.info(f"Loading CLIP backbone '{self.model_name}'...")
-            self.model, self.preprocess = clip.load(self.model_name, device=self.device)
+            self.model, _clip_preprocess = clip.load(self.model_name, device=self.device)
+            self.preprocess = UnivFDReferencePreprocess()
             self.model.eval()
         except Exception as e:
             logger.error(f"Failed to load CLIP backbone: {e}")
@@ -139,6 +179,9 @@ class UniversalFakeDetector:
             "architecture": "CLIP ViT-L/14 + 768-dim Linear Classification Head",
             "backbone": "OpenAI CLIP ViT-L/14",
             "checkpoint": "fc_weights.pth",
+            "checkpoint_verified": "SHA-256 matches WisconsinAIVision/UniversalFakeDetect official fc_weights.pth",
+            "preprocessing": "224x224 centre crop + CLIP normalisation (official UnivFD protocol, no full-image resize)",
+            "feature_processing": "Raw 768-d CLIP visual feature (no L2 normalisation) -> Linear(768, 1)",
             "classification_threshold": self.THRESHOLD,
             "device": str(self.device),
             "device_available_cuda": torch.cuda.is_available(),

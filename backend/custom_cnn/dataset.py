@@ -5,12 +5,49 @@ import torch
 from torch.utils.data import Dataset
 import torchvision.transforms as transforms
 
+from backend.custom_cnn.augment import RandomJPEG
+
+IMAGENET_MEAN = [0.485, 0.456, 0.406]
+IMAGENET_STD = [0.229, 0.224, 0.225]
+
+
+def build_train_transform(augment: str = "v2") -> transforms.Compose:
+    if augment == "v2":
+        return transforms.Compose([
+            transforms.RandomResizedCrop(224, scale=(0.55, 1.0), ratio=(0.8, 1.25)),
+            transforms.RandomHorizontalFlip(p=0.5),
+            transforms.ColorJitter(brightness=0.12, contrast=0.12, saturation=0.12, hue=0.03),
+            RandomJPEG(p=0.40, quality=(30, 95)),
+            transforms.RandomApply([transforms.GaussianBlur(3, sigma=(0.1, 1.2))], p=0.15),
+            transforms.ToTensor(),
+            transforms.Normalize(mean=IMAGENET_MEAN, std=IMAGENET_STD),
+            transforms.RandomErasing(p=0.10, scale=(0.02, 0.10), value="random"),
+        ])
+    # legacy v1 augmentation
+    return transforms.Compose([
+        transforms.Resize((224, 224), interpolation=transforms.InterpolationMode.BILINEAR),
+        transforms.RandomHorizontalFlip(p=0.5),
+        transforms.RandomRotation(degrees=10),
+        transforms.ColorJitter(brightness=0.1, contrast=0.1),
+        transforms.ToTensor(),
+        transforms.Normalize(mean=IMAGENET_MEAN, std=IMAGENET_STD),
+    ])
+
+
+def build_eval_transform() -> transforms.Compose:
+    return transforms.Compose([
+        transforms.CenterCrop(224),
+        transforms.ToTensor(),
+        transforms.Normalize(mean=IMAGENET_MEAN, std=IMAGENET_STD),
+    ])
+
+
 class RealAIDataset(Dataset):
     """
     PyTorch Dataset for Real vs AI-Generated Image Classification.
     Labels: 0 = Real, 1 = AI-Generated.
     """
-    def __init__(self, root_dir: str, is_train: bool = True):
+    def __init__(self, root_dir: str, is_train: bool = True, augment: str = "v2"):
         self.root_dir = root_dir
         self.samples: List[Tuple[str, int]] = []
 
@@ -27,22 +64,7 @@ class RealAIDataset(Dataset):
                 if fname.lower().endswith((".png", ".jpg", ".jpeg", ".webp")):
                     self.samples.append((os.path.join(ai_dir, fname), 1))
 
-        # Augmentation and normalization transforms
-        if is_train:
-            self.transform = transforms.Compose([
-                transforms.Resize((224, 224), interpolation=transforms.InterpolationMode.BILINEAR),
-                transforms.RandomHorizontalFlip(p=0.5),
-                transforms.RandomRotation(degrees=10),
-                transforms.ColorJitter(brightness=0.1, contrast=0.1),
-                transforms.ToTensor(),
-                transforms.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])
-            ])
-        else:
-            self.transform = transforms.Compose([
-                transforms.Resize((224, 224), interpolation=transforms.InterpolationMode.BILINEAR),
-                transforms.ToTensor(),
-                transforms.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])
-            ])
+        self.transform = build_train_transform(augment) if is_train else build_eval_transform()
 
     def __len__(self) -> int:
         return len(self.samples)
@@ -54,10 +76,7 @@ class RealAIDataset(Dataset):
             tensor = self.transform(img)
         return tensor, torch.tensor(label, dtype=torch.float32)
 
+
 def get_inference_transform() -> transforms.Compose:
-    """Standard preprocessing transform for Custom CNN inference."""
-    return transforms.Compose([
-        transforms.Resize((224, 224), interpolation=transforms.InterpolationMode.BILINEAR),
-        transforms.ToTensor(),
-        transforms.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])
-    ])
+    """Preprocessing for Custom CNN inference (matches validation protocol)."""
+    return build_eval_transform()

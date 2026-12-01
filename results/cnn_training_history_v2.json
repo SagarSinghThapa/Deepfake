@@ -1,0 +1,636 @@
+{
+  "metadata": {
+    "model_name": "Custom CNN V2",
+    "architecture": "Residual CNN with fixed high-pass stem",
+    "parameters": 2796161,
+    "trained_from_scratch": true,
+    "pretrained": false,
+    "device": "cuda",
+    "optimizer": "AdamW",
+    "initial_lr": 0.001,
+    "weight_decay": 0.0001,
+    "scheduler": "CosineAnnealingLR",
+    "loss_function": "BCEWithLogitsLoss",
+    "batch_size": 32,
+    "num_workers": 4,
+    "amp": "bf16",
+    "image_size": [
+      224,
+      224
+    ],
+    "train_samples": 6375,
+    "val_samples": 1605,
+    "dataset_dir": "D:\\deepfake\\dataset_v2",
+    "threshold": 0.5,
+    "augmentation": "RandomResizedCrop+flip+ColorJitter+RandomJPEG+blur+erasing (train); CentreCrop (eval)",
+    "seed": 42,
+    "total_epochs_planned": 40
+  },
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_loss": 0.6988,
+      "train_accuracy": 0.5108,
+      "val_loss": 0.696,
+      "val_accuracy": 0.4972,
+      "val_real_accuracy": 0.741,
+      "val_ai_accuracy": 0.2531,
+      "precision": 0.4939,
+      "recall": 0.2531,
+      "f1": 0.3347,
+      "confusion_matrix": {
+        "tn": 595,
+        "fp": 208,
+        "fn": 599,
+        "tp": 203,
+        "matrix": [
+          [
+            595,
+            208
+          ],
+          [
+            599,
+            203
+          ]
+        ]
+      },
+      "learning_rate": 0.001,
+      "duration_seconds": 107.75
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.6949,
+      "train_accuracy": 0.5019,
+      "val_loss": 0.71,
+      "val_accuracy": 0.5128,
+      "val_real_accuracy": 0.797,
+      "val_ai_accuracy": 0.2282,
+      "precision": 0.5289,
+      "recall": 0.2282,
+      "f1": 0.3188,
+      "confusion_matrix": {
+        "tn": 640,
+        "fp": 163,
+        "fn": 619,
+        "tp": 183,
+        "matrix": [
+          [
+            640,
+            163
+          ],
+          [
+            619,
+            183
+          ]
+        ]
+      },
+      "learning_rate": 0.000998458666866564,
+      "duration_seconds": 47.76
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.6933,
+      "train_accuracy": 0.5096,
+      "val_loss": 0.7079,
+      "val_accuracy": 0.5358,
+      "val_real_accuracy": 0.3512,
+      "val_ai_accuracy": 0.7207,
+      "precision": 0.5259,
+      "recall": 0.7207,
+      "f1": 0.6081,
+      "confusion_matrix": {
+        "tn": 282,
+        "fp": 521,
+        "fn": 224,
+        "tp": 578,
+        "matrix": [
+          [
+            282,
+            521
+          ],
+          [
+            224,
+            578
+          ]
+        ]
+      },
+      "learning_rate": 0.0009938441702975688,
+      "duration_seconds": 49.09
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.6928,
+      "train_accuracy": 0.5273,
+      "val_loss": 0.7128,
+      "val_accuracy": 0.5109,
+      "val_real_accuracy": 0.2578,
+      "val_ai_accuracy": 0.7643,
+      "precision": 0.507,
+      "recall": 0.7643,
+      "f1": 0.6096,
+      "confusion_matrix": {
+        "tn": 207,
+        "fp": 596,
+        "fn": 189,
+        "tp": 613,
+        "matrix": [
+          [
+            207,
+            596
+          ],
+          [
+            189,
+            613
+          ]
+        ]
+      },
+      "learning_rate": 0.0009861849601988382,
+      "duration_seconds": 50.57
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.692,
+      "train_accuracy": 0.5344,
+      "val_loss": 0.6927,
+      "val_accuracy": 0.5271,
+      "val_real_accuracy": 0.396,
+      "val_ai_accuracy": 0.6584,
+      "precision": 0.5212,
+      "recall": 0.6584,
+      "f1": 0.5818,
+      "confusion_matrix": {
+        "tn": 318,
+        "fp": 485,
+        "fn": 274,
+        "tp": 528,
+        "matrix": [
+          [
+            318,
+            485
+          ],
+          [
+            274,
+            528
+          ]
+        ]
+      },
+      "learning_rate": 0.0009755282581475767,
+      "duration_seconds": 51.12
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.691,
+      "train_accuracy": 0.5261,
+      "val_loss": 0.705,
+      "val_accuracy": 0.5115,
+      "val_real_accuracy": 0.4882,
+      "val_ai_accuracy": 0.5349,
+      "precision": 0.5107,
+      "recall": 0.5349,
+      "f1": 0.5225,
+      "confusion_matrix": {
+        "tn": 392,
+        "fp": 411,
+        "fn": 373,
+        "tp": 429,
+        "matrix": [
+          [
+            392,
+            411
+          ],
+          [
+            373,
+            429
+          ]
+        ]
+      },
+      "learning_rate": 0.0009619397662556432,
+      "duration_seconds": 51.43
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.6903,
+      "train_accuracy": 0.535,
+      "val_loss": 0.7002,
+      "val_accuracy": 0.5259,
+      "val_real_accuracy": 0.4433,
+      "val_ai_accuracy": 0.6085,
+      "precision": 0.5219,
+      "recall": 0.6085,
+      "f1": 0.5619,
+      "confusion_matrix": {
+        "tn": 356,
+        "fp": 447,
+        "fn": 314,
+        "tp": 488,
+        "matrix": [
+          [
+            356,
+            447
+          ],
+          [
+            314,
+            488
+          ]
+        ]
+      },
+      "learning_rate": 0.0009455032620941838,
+      "duration_seconds": 51.37
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.69,
+      "train_accuracy": 0.5377,
+      "val_loss": 0.7131,
+      "val_accuracy": 0.5514,
+      "val_real_accuracy": 0.4707,
+      "val_ai_accuracy": 0.6322,
+      "precision": 0.544,
+      "recall": 0.6322,
+      "f1": 0.5848,
+      "confusion_matrix": {
+        "tn": 378,
+        "fp": 425,
+        "fn": 295,
+        "tp": 507,
+        "matrix": [
+          [
+            378,
+            425
+          ],
+          [
+            295,
+            507
+          ]
+        ]
+      },
+      "learning_rate": 0.000926320082177046,
+      "duration_seconds": 51.73
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.691,
+      "train_accuracy": 0.5195,
+      "val_loss": 0.705,
+      "val_accuracy": 0.4673,
+      "val_real_accuracy": 0.8182,
+      "val_ai_accuracy": 0.116,
+      "precision": 0.3891,
+      "recall": 0.116,
+      "f1": 0.1787,
+      "confusion_matrix": {
+        "tn": 657,
+        "fp": 146,
+        "fn": 709,
+        "tp": 93,
+        "matrix": [
+          [
+            657,
+            146
+          ],
+          [
+            709,
+            93
+          ]
+        ]
+      },
+      "learning_rate": 0.0009045084971874736,
+      "duration_seconds": 52.02
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.6903,
+      "train_accuracy": 0.5349,
+      "val_loss": 0.6954,
+      "val_accuracy": 0.5171,
+      "val_real_accuracy": 0.6364,
+      "val_ai_accuracy": 0.3978,
+      "precision": 0.5221,
+      "recall": 0.3978,
+      "f1": 0.4515,
+      "confusion_matrix": {
+        "tn": 511,
+        "fp": 292,
+        "fn": 483,
+        "tp": 319,
+        "matrix": [
+          [
+            511,
+            292
+          ],
+          [
+            483,
+            319
+          ]
+        ]
+      },
+      "learning_rate": 0.0008802029828000154,
+      "duration_seconds": 52.25
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.6905,
+      "train_accuracy": 0.5353,
+      "val_loss": 0.7069,
+      "val_accuracy": 0.5502,
+      "val_real_accuracy": 0.6326,
+      "val_ai_accuracy": 0.4676,
+      "precision": 0.5597,
+      "recall": 0.4676,
+      "f1": 0.5095,
+      "confusion_matrix": {
+        "tn": 508,
+        "fp": 295,
+        "fn": 427,
+        "tp": 375,
+        "matrix": [
+          [
+            508,
+            295
+          ],
+          [
+            427,
+            375
+          ]
+        ]
+      },
+      "learning_rate": 0.0008535533905932736,
+      "duration_seconds": 51.97
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.6896,
+      "train_accuracy": 0.5419,
+      "val_loss": 0.6946,
+      "val_accuracy": 0.5433,
+      "val_real_accuracy": 0.4658,
+      "val_ai_accuracy": 0.6209,
+      "precision": 0.5372,
+      "recall": 0.6209,
+      "f1": 0.5761,
+      "confusion_matrix": {
+        "tn": 374,
+        "fp": 429,
+        "fn": 304,
+        "tp": 498,
+        "matrix": [
+          [
+            374,
+            429
+          ],
+          [
+            304,
+            498
+          ]
+        ]
+      },
+      "learning_rate": 0.0008247240241650918,
+      "duration_seconds": 52.46
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.6858,
+      "train_accuracy": 0.5471,
+      "val_loss": 0.695,
+      "val_accuracy": 0.5408,
+      "val_real_accuracy": 0.4595,
+      "val_ai_accuracy": 0.6222,
+      "precision": 0.5348,
+      "recall": 0.6222,
+      "f1": 0.5752,
+      "confusion_matrix": {
+        "tn": 369,
+        "fp": 434,
+        "fn": 303,
+        "tp": 499,
+        "matrix": [
+          [
+            369,
+            434
+          ],
+          [
+            303,
+            499
+          ]
+        ]
+      },
+      "learning_rate": 0.0007938926261462365,
+      "duration_seconds": 53.14
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.6865,
+      "train_accuracy": 0.5545,
+      "val_loss": 0.7273,
+      "val_accuracy": 0.5452,
+      "val_real_accuracy": 0.6874,
+      "val_ai_accuracy": 0.4027,
+      "precision": 0.5627,
+      "recall": 0.4027,
+      "f1": 0.4695,
+      "confusion_matrix": {
+        "tn": 552,
+        "fp": 251,
+        "fn": 479,
+        "tp": 323,
+        "matrix": [
+          [
+            552,
+            251
+          ],
+          [
+            479,
+            323
+          ]
+        ]
+      },
+      "learning_rate": 0.0007612492823579742,
+      "duration_seconds": 53.64
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.6895,
+      "train_accuracy": 0.54,
+      "val_loss": 0.6853,
+      "val_accuracy": 0.5526,
+      "val_real_accuracy": 0.4807,
+      "val_ai_accuracy": 0.6247,
+      "precision": 0.5458,
+      "recall": 0.6247,
+      "f1": 0.5826,
+      "confusion_matrix": {
+        "tn": 386,
+        "fp": 417,
+        "fn": 301,
+        "tp": 501,
+        "matrix": [
+          [
+            386,
+            417
+          ],
+          [
+            301,
+            501
+          ]
+        ]
+      },
+      "learning_rate": 0.0007269952498697732,
+      "duration_seconds": 53.65
+    },
+    {
+      "epoch": 16,
+      "train_loss": 0.6839,
+      "train_accuracy": 0.5517,
+      "val_loss": 0.6978,
+      "val_accuracy": 0.5184,
+      "val_real_accuracy": 0.3686,
+      "val_ai_accuracy": 0.6683,
+      "precision": 0.5139,
+      "recall": 0.6683,
+      "f1": 0.581,
+      "confusion_matrix": {
+        "tn": 296,
+        "fp": 507,
+        "fn": 266,
+        "tp": 536,
+        "matrix": [
+          [
+            296,
+            507
+          ],
+          [
+            266,
+            536
+          ]
+        ]
+      },
+      "learning_rate": 0.0006913417161825447,
+      "duration_seconds": 53.46
+    },
+    {
+      "epoch": 17,
+      "train_loss": 0.6841,
+      "train_accuracy": 0.5589,
+      "val_loss": 0.6868,
+      "val_accuracy": 0.5558,
+      "val_real_accuracy": 0.4346,
+      "val_ai_accuracy": 0.6771,
+      "precision": 0.5446,
+      "recall": 0.6771,
+      "f1": 0.6037,
+      "confusion_matrix": {
+        "tn": 349,
+        "fp": 454,
+        "fn": 259,
+        "tp": 543,
+        "matrix": [
+          [
+            349,
+            454
+          ],
+          [
+            259,
+            543
+          ]
+        ]
+      },
+      "learning_rate": 0.0006545084971874736,
+      "duration_seconds": 52.64
+    },
+    {
+      "epoch": 18,
+      "train_loss": 0.6816,
+      "train_accuracy": 0.5721,
+      "val_loss": 0.6948,
+      "val_accuracy": 0.5626,
+      "val_real_accuracy": 0.4707,
+      "val_ai_accuracy": 0.6546,
+      "precision": 0.5526,
+      "recall": 0.6546,
+      "f1": 0.5993,
+      "confusion_matrix": {
+        "tn": 378,
+        "fp": 425,
+        "fn": 277,
+        "tp": 525,
+        "matrix": [
+          [
+            378,
+            425
+          ],
+          [
+            277,
+            525
+          ]
+        ]
+      },
+      "learning_rate": 0.0006167226819279527,
+      "duration_seconds": 52.31
+    },
+    {
+      "epoch": 19,
+      "train_loss": 0.6853,
+      "train_accuracy": 0.5543,
+      "val_loss": 0.6875,
+      "val_accuracy": 0.5757,
+      "val_real_accuracy": 0.609,
+      "val_ai_accuracy": 0.5424,
+      "precision": 0.5808,
+      "recall": 0.5424,
+      "f1": 0.5609,
+      "confusion_matrix": {
+        "tn": 489,
+        "fp": 314,
+        "fn": 367,
+        "tp": 435,
+        "matrix": [
+          [
+            489,
+            314
+          ],
+          [
+            367,
+            435
+          ]
+        ]
+      },
+      "learning_rate": 0.0005782172325201154,
+      "duration_seconds": 52.39
+    },
+    {
+      "epoch": 20,
+      "train_loss": 0.6747,
+      "train_accuracy": 0.5738,
+      "val_loss": 0.6834,
+      "val_accuracy": 0.5664,
+      "val_real_accuracy": 0.4359,
+      "val_ai_accuracy": 0.697,
+      "precision": 0.5524,
+      "recall": 0.697,
+      "f1": 0.6163,
+      "confusion_matrix": {
+        "tn": 350,
+        "fp": 453,
+        "fn": 243,
+        "tp": 559,
+        "matrix": [
+          [
+            350,
+            453
+          ],
+          [
+            243,
+            559
+          ]
+        ]
+      },
+      "learning_rate": 0.0005392295478639224,
+      "duration_seconds": 52.44
+    }
+  ],
+  "best_epoch": 19,
+  "best_val_acc": 0.5757,
+  "best_val_loss": 0.6875,
+  "training_duration_seconds": 1093.19,
+  "status": "stopped_not_learning (best_val_acc=0.5757 < 0.6)"
+}
