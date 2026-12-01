@@ -68,7 +68,7 @@ export default function Detector() {
           Image Authenticity Detector
         </h1>
         <p className="text-sm text-slate-400 max-w-xl mx-auto">
-          Upload an image to evaluate it simultaneously with Custom CNN V2 (from-scratch experimental baseline) and UniversalFakeDetect (pretrained CLIP ViT-L/14 baseline).
+          Upload an image to analyze it with our primary pretrained detector (<strong>UniversalFakeDetect</strong>, CLIP ViT-L/14), alongside an expandable experimental comparison from Custom CNN V2.
         </p>
       </div>
 
@@ -80,12 +80,24 @@ export default function Detector() {
             onClick={() => { setMode('compare'); setPrediction(null); }}
             className={`px-3 py-1.5 rounded-lg font-semibold flex items-center gap-1.5 transition-all ${
               mode === 'compare'
-                ? 'bg-indigo-600 text-white shadow-md'
+                ? 'bg-violet-600 text-white shadow-md'
                 : 'text-slate-400 hover:text-slate-200'
             }`}
           >
-            <GitCompare className="w-3.5 h-3.5" />
-            <span>Compare Both Models (Dual)</span>
+            <ShieldCheck className="w-3.5 h-3.5" />
+            <span>UniversalFakeDetect (Primary + Comparison)</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => { setMode('univfd'); setPrediction(null); }}
+            className={`px-3 py-1.5 rounded-lg font-semibold flex items-center gap-1.5 transition-all ${
+              mode === 'univfd'
+                ? 'bg-violet-600 text-white shadow-md'
+                : 'text-slate-400 hover:text-slate-200'
+            }`}
+          >
+            <Layers className="w-3.5 h-3.5" />
+            <span>UnivFD Only</span>
           </button>
           <button
             type="button"
@@ -97,19 +109,7 @@ export default function Detector() {
             }`}
           >
             <Cpu className="w-3.5 h-3.5" />
-            <span>Custom CNN V2 Only</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => { setMode('univfd'); setPrediction(null); }}
-            className={`px-3 py-1.5 rounded-lg font-semibold flex items-center gap-1.5 transition-all ${
-              mode === 'univfd'
-                ? 'bg-indigo-600 text-white shadow-md'
-                : 'text-slate-400 hover:text-slate-200'
-            }`}
-          >
-            <Layers className="w-3.5 h-3.5" />
-            <span>UniversalFakeDetect Only</span>
+            <span>Custom CNN V2 (Experimental)</span>
           </button>
         </div>
       </div>
@@ -155,7 +155,7 @@ export default function Detector() {
                 >
                   <ShieldCheck className="w-5 h-5" />
                   <span>
-                    {mode === 'compare' ? 'Run Dual-Model Analysis' : 'Analyze Image'}
+                    {mode === 'compare' ? 'Analyze Image' : 'Analyze Image'}
                   </span>
                 </button>
               </div>
