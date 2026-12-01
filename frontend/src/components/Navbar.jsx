@@ -8,13 +8,32 @@ export default function Navbar() {
   const [backendStatus, setBackendStatus] = useState({ online: false, device: 'loading...' });
 
   useEffect(() => {
-    checkHealth()
-      .then((data) => {
-        setBackendStatus({ online: true, device: data.device });
-      })
-      .catch(() => {
+    let isMounted = true;
+    let timerId = null;
+
+    const pollHealth = async () => {
+      try {
+        const data = await checkHealth();
+        if (!isMounted) return;
+        const isReady = data?.status === 'ok' && data?.model_loaded !== false;
+        setBackendStatus({
+          online: isReady,
+          device: isReady ? (data.device || 'cpu') : 'offline',
+        });
+        timerId = setTimeout(pollHealth, isReady ? 15000 : 3000);
+      } catch {
+        if (!isMounted) return;
         setBackendStatus({ online: false, device: 'offline' });
-      });
+        timerId = setTimeout(pollHealth, 3000);
+      }
+    };
+
+    pollHealth();
+
+    return () => {
+      isMounted = false;
+      if (timerId) clearTimeout(timerId);
+    };
   }, []);
 
   const navLinks = [

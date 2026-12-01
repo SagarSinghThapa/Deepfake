@@ -20,17 +20,34 @@ import {
 import ScoreMeter from './ScoreMeter';
 import { Link } from 'react-router-dom';
 
+export function getSpeedComparisonSummary(cnnMs, univfdMs) {
+  if (typeof cnnMs !== 'number' || typeof univfdMs !== 'number' || cnnMs <= 0 || univfdMs <= 0) {
+    return 'Single-image inference latency measured on active device.';
+  }
+  const faster = Math.min(cnnMs, univfdMs);
+  const slower = Math.max(cnnMs, univfdMs);
+  const ratio = slower / faster;
+
+  if (ratio < 1.05) {
+    return 'Inference times were similar.';
+  }
+  const factor = ratio.toFixed(2);
+  if (cnnMs < univfdMs) {
+    return `Custom CNN V2 was ${factor}× faster on this inference.`;
+  }
+  return `UniversalFakeDetect was ${factor}× faster on this inference.`;
+}
+
 export default function ComparePredictionCards({ result, onReset }) {
   const [showActivations, setShowActivations] = useState(false);
-  const { agreement, agreement_text, custom_cnn, univfd } = result;
+  const { agreement, custom_cnn, univfd } = result;
 
   const cnnIsAi = custom_cnn.label === 'ai_generated';
   const univIsAi = univfd.label === 'ai_generated';
 
-  // Compute speed difference
-  const cnnTime = custom_cnn.inference_ms || custom_cnn.inference_time_ms || 16;
-  const univTime = univfd.inference_ms || univfd.inference_time_ms || 88;
-  const speedup = (univTime / Math.max(cnnTime, 0.1)).toFixed(1);
+  const cnnTime = custom_cnn.inference_ms ?? custom_cnn.inference_time_ms ?? null;
+  const univTime = univfd.inference_ms ?? univfd.inference_time_ms ?? null;
+  const speedSummary = getSpeedComparisonSummary(cnnTime, univTime);
 
   return (
     <div className="space-y-6">
@@ -110,7 +127,7 @@ export default function ComparePredictionCards({ result, onReset }) {
               </div>
               <span className="text-[11px] font-mono text-slate-400 bg-slate-900/60 px-2 py-0.5 rounded border border-slate-800 flex items-center gap-1">
                 <Clock className="w-3 h-3 text-indigo-400" />
-                {cnnTime.toFixed(1)} ms
+                {cnnTime !== null ? `${cnnTime.toFixed(1)} ms` : 'N/A'}
               </span>
             </div>
 
@@ -234,7 +251,7 @@ export default function ComparePredictionCards({ result, onReset }) {
               </div>
               <span className="text-[11px] font-mono text-slate-400 bg-slate-900/60 px-2 py-0.5 rounded border border-slate-800 flex items-center gap-1">
                 <Clock className="w-3 h-3 text-violet-400" />
-                {univTime.toFixed(1)} ms
+                {univTime !== null ? `${univTime.toFixed(1)} ms` : 'N/A'}
               </span>
             </div>
 
@@ -312,14 +329,28 @@ export default function ComparePredictionCards({ result, onReset }) {
       </div>
 
       {/* 3. Comparative Takeaway Banner */}
-      <div className="p-4 rounded-xl bg-slate-900/50 border border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
-        <div className="flex items-center gap-2 text-slate-300">
-          <Zap className="w-4 h-4 text-amber-400 shrink-0" />
-          <span>
-            <strong>Speed Comparison:</strong> Custom CNN executed in{' '}
-            <span className="text-indigo-400 font-mono font-bold">{cnnTime.toFixed(1)} ms</span> ({speedup}x faster), 
-            while UnivFD executed in <span className="text-violet-400 font-mono font-bold">{univTime.toFixed(1)} ms</span>.
-          </span>
+      <div className="p-4 rounded-xl bg-slate-900/50 border border-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
+        <div className="flex items-start gap-2.5 text-slate-300">
+          <Zap className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+          <div className="space-y-0.5">
+            <div>
+              <strong>Speed Comparison:</strong> {speedSummary}{' '}
+              <span className="text-slate-400">
+                (Custom CNN V2:{' '}
+                <span className="text-indigo-400 font-mono font-bold">
+                  {cnnTime !== null ? `${cnnTime.toFixed(1)} ms` : 'N/A'}
+                </span>
+                {' '}vs. UnivFD:{' '}
+                <span className="text-violet-400 font-mono font-bold">
+                  {univTime !== null ? `${univTime.toFixed(1)} ms` : 'N/A'}
+                </span>
+                )
+              </span>
+            </div>
+            <div className="text-[11px] text-slate-500">
+              Single-image inference latency may vary between runs.
+            </div>
+          </div>
         </div>
         <Link
           to="/models"
