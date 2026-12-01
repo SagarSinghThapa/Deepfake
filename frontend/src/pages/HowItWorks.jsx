@@ -113,13 +113,13 @@ export default function HowItWorks() {
           <div className="p-5 rounded-xl bg-slate-950/60 border border-indigo-500/30 space-y-3">
             <div className="flex items-center justify-between">
               <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-indigo-500/20 text-indigo-300">
-                CUSTOM CNN V2 • EXPERIMENTAL BASELINE
+                EXPERIMENTAL MODEL • CUSTOM CNN V2
               </span>
               <span className="text-[11px] font-mono text-slate-400">2,796,161 params</span>
             </div>
             <h3 className="text-base font-bold text-white">Trained Strictly From Scratch</h3>
             <p className="text-xs text-slate-300 leading-relaxed">
-              A custom residual CNN trained from random initialization to investigate whether real-vs-AI visual artifacts can be learned directly from a limited leakage-free dataset. Uses a fixed High-Pass Stem (x - blur(x)) followed by 4 residual stages (2 blocks/stage, widths 32/64/128/256), Global Average Pooling, Dropout (0.3), and a Linear output head.
+              Retained to demonstrate from-scratch model development and provide an experimental comparison. Custom CNN V2 was trained from scratch on a limited dataset (6,375 images) and showed limited generalization. Performance on the StyleGAN face benchmark may also be affected by distribution shift between training and final evaluation data.
             </p>
             <div className="pt-2 border-t border-slate-800 text-[11px] text-slate-400 space-y-1">
               <div><strong>Training / Val Split:</strong> 6,375 train / 1,605 val (dataset_v2)</div>
@@ -133,7 +133,7 @@ export default function HowItWorks() {
           <div className="p-5 rounded-xl bg-slate-950/60 border border-violet-500/30 space-y-3">
             <div className="flex items-center justify-between">
               <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-violet-500/20 text-violet-300">
-                UNIVERSALFAKEDETECT • PUBLISHED BASELINE
+                PRIMARY DETECTOR • UNIVERSALFAKEDETECT
               </span>
               <span className="text-[11px] font-mono text-slate-400">CLIP ViT-L/14</span>
             </div>
@@ -143,8 +143,8 @@ export default function HowItWorks() {
             </p>
             <div className="pt-2 border-t border-slate-800 text-[11px] text-slate-400 space-y-1">
               <div><strong>Feature Space:</strong> 768-D Transformer visual representation</div>
-              <div><strong>20-Image Benchmark:</strong> 100% on this 20-image benchmark</div>
-              <div><strong>Role:</strong> Pretrained Detector Baseline</div>
+              <div><strong>Verified Face Benchmark:</strong> 60.0% (12/20) • 100% Precision (0 FP)</div>
+              <div><strong>Role:</strong> Primary Pretrained Detector</div>
             </div>
           </div>
         </div>
@@ -178,12 +178,12 @@ export default function HowItWorks() {
               <tr>
                 <td className="py-2.5 px-4 font-semibold text-slate-200">Role</td>
                 <td className="py-2.5 px-4">Experimental Baseline</td>
-                <td className="py-2.5 px-4">Pretrained Detector</td>
+                <td className="py-2.5 px-4">Primary Pretrained Detector</td>
               </tr>
               <tr>
                 <td className="py-2.5 px-4 font-semibold text-slate-200">Validation / Benchmark</td>
-                <td className="py-2.5 px-4 font-mono">57.57% val | 45.0% (9/20) benchmark</td>
-                <td className="py-2.5 px-4 font-mono">100% (20/20) on this 20-image benchmark</td>
+                <td className="py-2.5 px-4 font-mono">57.57% val | 55.0% (11/20) face benchmark</td>
+                <td className="py-2.5 px-4 font-mono">60.0% (12/20) | 100% Precision on face benchmark</td>
               </tr>
             </tbody>
           </table>
@@ -228,10 +228,10 @@ export default function HowItWorks() {
             </span>
           </div>
           <div className="p-3.5 rounded-xl bg-emerald-950/20 border border-emerald-800/40">
-            <span className="text-emerald-400 font-bold block text-sm">Held-Out Benchmark</span>
+            <span className="text-emerald-400 font-bold block text-sm">Verified Face Benchmark</span>
             <span className="text-slate-200 mt-1 block">20 Images</span>
             <span className="text-slate-400 text-[11px] block mt-0.5 font-sans">
-              10 Real + 10 AI completely unseen during training.
+              10 labeled real faces + 10 labeled StyleGAN-generated synthetic faces from the official test split of RajuFace/140k-Real-and-Fake-Faces. StyleGAN-generated faces represent synthetic facial media and are not necessarily face-swap deepfakes.
             </span>
           </div>
         </div>

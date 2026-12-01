@@ -197,14 +197,13 @@ export default function Evaluation() {
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-slate-800/80">
               <div className="space-y-1">
                 <span className="text-xs uppercase tracking-wider font-bold text-indigo-400">
-                  20-Image Held-Out Benchmark (10 Real + 10 AI)
+                  VERIFIED 20-IMAGE FACE BENCHMARK
                 </span>
                 <h2 className="text-xl font-bold text-white">
-                  Custom CNN V2 (From Scratch) vs. UniversalFakeDetect (Pretrained)
+                  10 Real Faces + 10 StyleGAN-Generated Synthetic Faces
                 </h2>
                 <p className="text-xs text-slate-400 max-w-2xl">
-                  {summary?.notes ||
-                    'Custom CNN V2 (2.8M params) was trained from scratch on 6,375 leakage-free images; UnivFD uses pretrained CLIP ViT-L/14 visual representations.'}
+                  Source: <span className="font-mono text-slate-300">RajuFace/140k-Real-and-Fake-Faces</span> (Official Test Split) • Selection: Fixed before inference • Leakage: 0 SHA-256 / 0 dHash overlap with dataset_v2.
                 </p>
               </div>
 
@@ -453,8 +452,8 @@ export default function Evaluation() {
                     </p>
                     <div className="mt-4 space-y-3 text-xs text-slate-300">
                       <div className="p-3 rounded-xl bg-slate-950/40 border border-slate-800">
-                        <strong className="text-white block mb-0.5">Generalization Limit:</strong>
-                        On the 20-image held-out benchmark, Custom CNN V2 achieves {(cnn.accuracy * 100).toFixed(1)}% ({cnn.correct}/{cnn.total}), demonstrating that learning generalizable synthetic-image artifacts directly from limited data and random initialization is difficult.
+                        <strong className="text-white block mb-0.5">Generalization &amp; Distribution Shift:</strong>
+                        On the verified 20-image face benchmark, Custom CNN V2 achieves {(cnn.accuracy * 100).toFixed(1)}% ({cnn.correct}/{cnn.total}). The limited CNN performance may partly reflect distribution shift between its general ProGAN training data and the StyleGAN face benchmark.
                       </div>
                       <div className="p-3 rounded-xl bg-slate-950/40 border border-slate-800">
                         <strong className="text-white block mb-0.5">Speed Advantage:</strong>
@@ -538,8 +537,8 @@ export default function Evaluation() {
                     </p>
                     <div className="mt-4 space-y-3 text-xs text-slate-300">
                       <div className="p-3 rounded-xl bg-slate-950/40 border border-slate-800">
-                        <strong className="text-white block mb-0.5">Generalization Power:</strong>
-                        UnivFD achieves 100% accuracy on this 20-image held-out benchmark because CLIP was pretrained on 400M diverse internet image-text pairs, providing robust invariant features that transfer across synthetic artifacts.
+                        <strong className="text-white block mb-0.5">Benchmark Behaviour:</strong>
+                        On the verified 20-image StyleGAN face benchmark, UnivFD achieved {(univ.accuracy * 100).toFixed(1)}% ({univ.correct}/{univ.total}) accuracy with {(univ.precision * 100).toFixed(1)}% precision (0 false positives on real faces) and {(univ.recall * 100).toFixed(1)}% recall.
                       </div>
                       <div className="p-3 rounded-xl bg-slate-950/40 border border-slate-800">
                         <strong className="text-white block mb-0.5">Compute Cost:</strong>

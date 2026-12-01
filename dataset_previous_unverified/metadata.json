@@ -1,0 +1,202 @@
+[
+  {
+    "filename": "real01.jpg",
+    "ground_truth": "real",
+    "subject": "bird",
+    "category": "animal / nature",
+    "description": "Bird in natural environment",
+    "source": "Wang et al. (CVPR 2020) / LSUN validation set (bird/0_real/17857.png)",
+    "generator": "N/A (authentic photograph)",
+    "notes": "Sourced from LSUN / ImageNet authentic benchmark validation subset used in UniversalFakeDetect evaluation"
+  },
+  {
+    "filename": "ai01.png",
+    "ground_truth": "ai_generated",
+    "subject": "bird",
+    "category": "animal / nature",
+    "description": "Bird in natural environment",
+    "source": "Wang et al. (CVPR 2020) synthetic benchmark (bird/1_fake/17857.png)",
+    "generator": "Progressive Growing of GANs (ProGAN / PGGAN)",
+    "notes": "Benchmark synthetic image evaluated in Ojha et al. (CVPR 2023) UniversalFakeDetect study"
+  },
+  {
+    "filename": "real02.jpg",
+    "ground_truth": "real",
+    "subject": "horse",
+    "category": "animal / nature",
+    "description": "Horse in outdoor pasture",
+    "source": "Wang et al. (CVPR 2020) / LSUN validation set (horse/0_real/17857.png)",
+    "generator": "N/A (authentic photograph)",
+    "notes": "Sourced from LSUN / ImageNet authentic benchmark validation subset used in UniversalFakeDetect evaluation"
+  },
+  {
+    "filename": "ai02.png",
+    "ground_truth": "ai_generated",
+    "subject": "horse",
+    "category": "animal / nature",
+    "description": "Horse in outdoor pasture",
+    "source": "Wang et al. (CVPR 2020) synthetic benchmark (horse/1_fake/17857.png)",
+    "generator": "Progressive Growing of GANs (ProGAN / PGGAN)",
+    "notes": "Benchmark synthetic image evaluated in Ojha et al. (CVPR 2023) UniversalFakeDetect study"
+  },
+  {
+    "filename": "real03.jpg",
+    "ground_truth": "real",
+    "subject": "cat",
+    "category": "animal / pet",
+    "description": "Domestic cat",
+    "source": "Wang et al. (CVPR 2020) / LSUN validation set (cat/0_real/17857.png)",
+    "generator": "N/A (authentic photograph)",
+    "notes": "Sourced from LSUN / ImageNet authentic benchmark validation subset used in UniversalFakeDetect evaluation"
+  },
+  {
+    "filename": "ai03.png",
+    "ground_truth": "ai_generated",
+    "subject": "cat",
+    "category": "animal / pet",
+    "description": "Domestic cat",
+    "source": "Wang et al. (CVPR 2020) synthetic benchmark (cat/1_fake/17857.png)",
+    "generator": "Progressive Growing of GANs (ProGAN / PGGAN)",
+    "notes": "Benchmark synthetic image evaluated in Ojha et al. (CVPR 2023) UniversalFakeDetect study"
+  },
+  {
+    "filename": "real04.jpg",
+    "ground_truth": "real",
+    "subject": "dog",
+    "category": "animal / pet",
+    "description": "Domestic dog",
+    "source": "Wang et al. (CVPR 2020) / LSUN validation set (dog/0_real/17857.png)",
+    "generator": "N/A (authentic photograph)",
+    "notes": "Sourced from LSUN / ImageNet authentic benchmark validation subset used in UniversalFakeDetect evaluation"
+  },
+  {
+    "filename": "ai04.png",
+    "ground_truth": "ai_generated",
+    "subject": "dog",
+    "category": "animal / pet",
+    "description": "Domestic dog",
+    "source": "Wang et al. (CVPR 2020) synthetic benchmark (dog/1_fake/17857.png)",
+    "generator": "Progressive Growing of GANs (ProGAN / PGGAN)",
+    "notes": "Benchmark synthetic image evaluated in Ojha et al. (CVPR 2023) UniversalFakeDetect study"
+  },
+  {
+    "filename": "real05.jpg",
+    "ground_truth": "real",
+    "subject": "cow",
+    "category": "animal / farm",
+    "description": "Cow in grassland pasture",
+    "source": "Wang et al. (CVPR 2020) / LSUN validation set (cow/0_real/17857.png)",
+    "generator": "N/A (authentic photograph)",
+    "notes": "Sourced from LSUN / ImageNet authentic benchmark validation subset used in UniversalFakeDetect evaluation"
+  },
+  {
+    "filename": "ai05.png",
+    "ground_truth": "ai_generated",
+    "subject": "cow",
+    "category": "animal / farm",
+    "description": "Cow in grassland pasture",
+    "source": "Wang et al. (CVPR 2020) synthetic benchmark (cow/1_fake/17857.png)",
+    "generator": "Progressive Growing of GANs (ProGAN / PGGAN)",
+    "notes": "Benchmark synthetic image evaluated in Ojha et al. (CVPR 2023) UniversalFakeDetect study"
+  },
+  {
+    "filename": "real06.jpg",
+    "ground_truth": "real",
+    "subject": "boat",
+    "category": "transport / water landscape",
+    "description": "Boat on water",
+    "source": "Wang et al. (CVPR 2020) / LSUN validation set (boat/0_real/17857.png)",
+    "generator": "N/A (authentic photograph)",
+    "notes": "Sourced from LSUN / ImageNet authentic benchmark validation subset used in UniversalFakeDetect evaluation"
+  },
+  {
+    "filename": "ai06.png",
+    "ground_truth": "ai_generated",
+    "subject": "boat",
+    "category": "transport / water landscape",
+    "description": "Boat on water",
+    "source": "Wang et al. (CVPR 2020) synthetic benchmark (boat/1_fake/17857.png)",
+    "generator": "Progressive Growing of GANs (ProGAN / PGGAN)",
+    "notes": "Benchmark synthetic image evaluated in Ojha et al. (CVPR 2023) UniversalFakeDetect study"
+  },
+  {
+    "filename": "real07.jpg",
+    "ground_truth": "real",
+    "subject": "car",
+    "category": "transport / street scene",
+    "description": "Automobile on roadway",
+    "source": "Wang et al. (CVPR 2020) / LSUN validation set (car/0_real/17857.png)",
+    "generator": "N/A (authentic photograph)",
+    "notes": "Sourced from LSUN / ImageNet authentic benchmark validation subset used in UniversalFakeDetect evaluation"
+  },
+  {
+    "filename": "ai07.png",
+    "ground_truth": "ai_generated",
+    "subject": "car",
+    "category": "transport / street scene",
+    "description": "Automobile on roadway",
+    "source": "Wang et al. (CVPR 2020) synthetic benchmark (car/1_fake/17857.png)",
+    "generator": "Progressive Growing of GANs (ProGAN / PGGAN)",
+    "notes": "Benchmark synthetic image evaluated in Ojha et al. (CVPR 2023) UniversalFakeDetect study"
+  },
+  {
+    "filename": "real08.jpg",
+    "ground_truth": "real",
+    "subject": "airplane",
+    "category": "transport / aviation",
+    "description": "Aircraft in sky / tarmac",
+    "source": "Wang et al. (CVPR 2020) / LSUN validation set (airplane/0_real/17857.png)",
+    "generator": "N/A (authentic photograph)",
+    "notes": "Sourced from LSUN / ImageNet authentic benchmark validation subset used in UniversalFakeDetect evaluation"
+  },
+  {
+    "filename": "ai08.png",
+    "ground_truth": "ai_generated",
+    "subject": "airplane",
+    "category": "transport / aviation",
+    "description": "Aircraft in sky / tarmac",
+    "source": "Wang et al. (CVPR 2020) synthetic benchmark (airplane/1_fake/17857.png)",
+    "generator": "Progressive Growing of GANs (ProGAN / PGGAN)",
+    "notes": "Benchmark synthetic image evaluated in Ojha et al. (CVPR 2023) UniversalFakeDetect study"
+  },
+  {
+    "filename": "real09.jpg",
+    "ground_truth": "real",
+    "subject": "chair",
+    "category": "object / interior room",
+    "description": "Indoor seating furniture",
+    "source": "Wang et al. (CVPR 2020) / LSUN validation set (chair/0_real/17857.png)",
+    "generator": "N/A (authentic photograph)",
+    "notes": "Sourced from LSUN / ImageNet authentic benchmark validation subset used in UniversalFakeDetect evaluation"
+  },
+  {
+    "filename": "ai09.png",
+    "ground_truth": "ai_generated",
+    "subject": "chair",
+    "category": "object / interior room",
+    "description": "Indoor seating furniture",
+    "source": "Wang et al. (CVPR 2020) synthetic benchmark (chair/1_fake/17857.png)",
+    "generator": "Progressive Growing of GANs (ProGAN / PGGAN)",
+    "notes": "Benchmark synthetic image evaluated in Ojha et al. (CVPR 2023) UniversalFakeDetect study"
+  },
+  {
+    "filename": "real10.jpg",
+    "ground_truth": "real",
+    "subject": "diningtable",
+    "category": "object / dining room",
+    "description": "Indoor dining table setup",
+    "source": "Wang et al. (CVPR 2020) / LSUN validation set (diningtable/0_real/17857.png)",
+    "generator": "N/A (authentic photograph)",
+    "notes": "Sourced from LSUN / ImageNet authentic benchmark validation subset used in UniversalFakeDetect evaluation"
+  },
+  {
+    "filename": "ai10.png",
+    "ground_truth": "ai_generated",
+    "subject": "diningtable",
+    "category": "object / dining room",
+    "description": "Indoor dining table setup",
+    "source": "Wang et al. (CVPR 2020) synthetic benchmark (diningtable/1_fake/17857.png)",
+    "generator": "Progressive Growing of GANs (ProGAN / PGGAN)",
+    "notes": "Benchmark synthetic image evaluated in Ojha et al. (CVPR 2023) UniversalFakeDetect study"
+  }
+]

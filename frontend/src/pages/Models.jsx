@@ -596,8 +596,8 @@ export default function Models() {
                   </tr>
                   <tr>
                     <td className="py-3 px-4 font-semibold text-slate-300">Validation / Benchmark</td>
-                    <td className="py-3 px-4 font-mono text-slate-200">57.57% val (1,605) | 45.0% (9/20) benchmark</td>
-                    <td className="py-3 px-4 font-mono text-violet-300">100% (20/20) on this 20-image benchmark</td>
+                    <td className="py-3 px-4 font-mono text-slate-200">57.57% val (1,605) | 55.0% (11/20) face benchmark</td>
+                    <td className="py-3 px-4 font-mono text-violet-300">60.0% (12/20) | 100% Precision on face benchmark</td>
                   </tr>
                 </tbody>
               </table>

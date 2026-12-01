@@ -161,7 +161,7 @@ def run_comparative_evaluation() -> Dict[str, Any]:
             "higher_accuracy_model": "UniversalFakeDetect" if univfd_eval["accuracy"] >= cnn_eval["accuracy"] else "Custom CNN V2",
             "accuracy_difference": round(abs(univfd_eval["accuracy"] - cnn_eval["accuracy"]), 4),
             "faster_model": "Custom CNN V2" if cnn_eval["avg_inference_ms"] <= univfd_eval["avg_inference_ms"] else "UniversalFakeDetect",
-            "notes": "Custom CNN V2 (2.8M params) was trained from scratch on 6,375 leakage-free images (dataset_v2); UnivFD uses pretrained CLIP ViT-L/14 visual representations."
+            "notes": "Evaluated on 10 real faces and 10 StyleGAN-generated synthetic faces from RajuFace/140k-Real-and-Fake-Faces (official test split, 0 leakage with dataset_v2)."
         }
     }
 

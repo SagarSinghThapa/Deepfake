@@ -19,7 +19,7 @@
 +-----------------------------------+   +-------------------------------+
 |       MODEL A: CUSTOM CNN V2      |   | MODEL B: UNIVERSALFAKEDETECT  |
 |    (From-Scratch Experimental)    |   |     (Pretrained Baseline)     |
-|    2,796,161 params | ~16.1 ms    |   |    CLIP ViT-L/14 | ~88.6 ms   |
+|    2,796,161 params | ~16.5 ms    |   |    CLIP ViT-L/14 | ~87.7 ms   |
 +-----------------------------------+   +-------------------------------+
 ```
 

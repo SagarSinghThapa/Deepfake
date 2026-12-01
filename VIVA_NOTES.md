@@ -9,7 +9,7 @@ DeepVision is an AI-generated image detection and evaluation platform. When a us
 
 ## 1-MINUTE EXPLANATION
 Synthetic images from GANs and diffusion models often contain subtle artifacts invisible to the human eye. In DeepVision, we asked: *How does a custom CNN trained from scratch compare against a pretrained foundation-model detector?*
-We built **Custom CNN V2** from random initialization using a parameter-free High-Pass Stem (`x - blur(x)`) and 4 residual stages (2.8M parameters), trained on 6,375 leakage-free images and validated on 1,605 images. It achieved 57.57% best validation accuracy before stopping at epoch 20. We compare it live against **UniversalFakeDetect** (CLIP ViT-L/14 + linear probe), which achieves 100% on our 20-image held-out benchmark. The web app lets users test any image with both models, step through dynamic layer-by-layer visualizations of both architectures, and inspect real confusion matrices and metrics.
+We built **Custom CNN V2** from random initialization using a parameter-free High-Pass Stem (`x - blur(x)`) and 4 residual stages (2.8M parameters), trained on 6,375 leakage-free images and validated on 1,605 images. It achieved 57.57% best validation accuracy before stopping at epoch 20. We compare it live against **UniversalFakeDetect** (CLIP ViT-L/14 + linear probe) on a provenance-verified 20-image face benchmark (10 real faces + 10 StyleGAN-generated synthetic faces from `RajuFace/140k-Real-and-Fake-Faces`, `test` split), where UniversalFakeDetect achieved **60.0% (12/20)** with **100% precision (0 false positives)** and Custom CNN V2 achieved **55.0% (11/20)**. The web app lets users test any image with both models, step through dynamic layer-by-layer visualizations of both architectures, and inspect real confusion matrices and metrics.
 
 ---
 
@@ -124,6 +124,19 @@ Train on multi-generator datasets (Diffusion + GAN + JPEG augmentations), calibr
 
 ---
 
+## FINAL BENCHMARK
+- **Dataset**: `RajuFace/140k-Real-and-Fake-Faces` (Hugging Face)
+- **Split**: `test` (official test split)
+- **Composition**: 10 real faces (`label=0`, rows `0,2,4,6,8,10,12,14,16,18`) + 10 StyleGAN-generated synthetic faces (`label=1`, rows `1,3,5,7,9,11,13,15,17,19`)
+- **Selection**: Fixed before inference (`results/final_benchmark_manifest.json`), 0 SHA-256 and 0 dHash overlap with `dataset_v2`
+- **Custom CNN V2**: **55.0% (11/20)** (`P=0.5556`, `R=0.5000`, `F1=0.5263`, `CM=[[6,4],[5,5]]`, `16.49 ms` avg)
+- **UniversalFakeDetect**: **60.0% (12/20)** (`P=1.0000`, `R=0.2000`, `F1=0.3333`, `CM=[[10,0],[8,2]]`, `87.66 ms` avg)
+
+### Is this specifically a face-swap deepfake benchmark?
+No. The fake class in this final benchmark consists of StyleGAN-generated synthetic faces. Deepfakes are part of the broader synthetic-media problem, but the benchmark should technically be described as real versus StyleGAN-generated synthetic faces.
+
+---
+
 ## 25 LIKELY VIVA QUESTIONS & CONCISE ANSWERS
 
 1. **What does DeepVision do?**
@@ -155,8 +168,8 @@ Train on multi-generator datasets (Diffusion + GAN + JPEG augmentations), calibr
 14. **Why not L2-normalize CLIP features in UnivFD?**
     The reference WisconsinAIVision/UniversalFakeDetect implementation passes un-normalized 768-D features directly to the linear head.
 15. **What are the 20-image benchmark results?**
-    UnivFD: 100% (20/20) on this 20-image benchmark; Custom CNN V2: 45% (9/20), ~5.5× faster inference (~16.1 ms vs ~88.6 ms).
-16. **Does 20/20 mean UnivFD is 100% accurate in the real world?**
+    On the verified 20-image StyleGAN face benchmark (`RajuFace/140k-Real-and-Fake-Faces`, `test` split): UnivFD achieved **60.0% (12/20)** with **100% precision (0 FP)** and **20% recall** (`87.66 ms`), while Custom CNN V2 achieved **55.0% (11/20)** (`55.6%` P, `50.0%` R, `16.49 ms`).
+16. **Does 20-image benchmark accuracy prove real-world accuracy?**
     No. A 20-image set is a small experimental benchmark and cannot establish real-world accuracy.
 17. **What happens when the two models disagree?**
     We display `! Models Disagree` and explain that different architectures respond differently; we never average their scores.

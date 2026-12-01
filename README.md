@@ -76,15 +76,17 @@ Uses OpenAI's pretrained `CLIP ViT-L/14` Vision Transformer (24 Transformer laye
 
 ---
 
-## Model Comparison & 20-Image Evaluation
-On the held-out 20-image benchmark (`10 Real + 10 AI-generated`, verified zero overlap with `dataset_v2`):
+## Model Comparison & Verified 20-Image Face Benchmark
+The **final verified benchmark** (`results/final_benchmark_manifest.json`) was selected **before model inference** from the official `test` split of **`RajuFace/140k-Real-and-Fake-Faces`** (Hugging Face):
+- **Composition**: **10 Real Faces** (`label = 0`, `generator = Real`, test rows `0, 2, 4, 6, 8, 10, 12, 14, 16, 18`) + **10 StyleGAN-Generated Synthetic Faces** (`label = 1`, `generator = StyleGAN`, test rows `1, 3, 5, 7, 9, 11, 13, 15, 17, 19`).
+- **Leakage Check**: **0** exact SHA-256 overlaps and **0** perceptual dHash overlaps against all `7,980` images in `dataset_v2/training/` and `dataset_v2/validation/`.
 
-| Model | Role | Validation / Benchmark | Precision | Recall | F1 | Avg Latency (CUDA) |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Custom CNN V2** | Experimental Baseline (From Scratch) | 57.57% val \| **45.0% (9/20)** benchmark | 0.4444 | 0.4000 | 0.4211 | **~16.1 ms** |
-| **UniversalFakeDetect** | Pretrained Baseline (CLIP ViT-L/14) | **100% (20/20)** on this 20-image benchmark | 1.0000 | 1.0000 | 1.0000 | ~88.6 ms |
+| Model | Role | CNN Dev Validation (`dataset_v2`, 1,605) | Verified 20-Image Face Benchmark | Precision | Recall | F1 | Avg Latency (CUDA) |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **UniversalFakeDetect** | **Primary Pretrained Detector** (CLIP ViT-L/14) | — | **60.0% (12/20)** | **1.0000** | 0.2000 | 0.3333 | ~87.7 ms |
+| **Custom CNN V2** | Experimental Baseline (From Scratch) | 57.57% (`P=58.1%, R=54.2%, F1=56.1%`) | **55.0% (11/20)** | 0.5556 | 0.5000 | 0.5263 | **~16.5 ms** |
 
-> *Note: This 20-image set is a small experimental benchmark and does not establish real-world detector accuracy.*
+> *Notes: StyleGAN-generated faces represent synthetic facial media and are not necessarily face-swap deepfakes. The limited Custom CNN V2 performance may partly reflect distribution shift between its general ProGAN training data (`dataset_v2`) and the StyleGAN face benchmark. This 20-image set is a small experimental benchmark and does not establish real-world detector accuracy.*
 
 ---
 

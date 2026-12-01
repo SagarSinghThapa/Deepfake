@@ -183,8 +183,8 @@ export default function Home() {
                   <span className="font-mono text-slate-300">24 ViT Layers → 768-D</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-400">20-Image Benchmark:</span>
-                  <span className="font-mono text-violet-300 font-bold">100.0% (20/20)</span>
+                  <span className="text-slate-400">20-Image Face Benchmark:</span>
+                  <span className="font-mono text-violet-300 font-bold">60.0% (12/20) • 100% Precision</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-400">Role:</span>
