@@ -6,6 +6,7 @@ import Home from './pages/Home';
 import Detector from './pages/Detector';
 import Evaluation from './pages/Evaluation';
 import HowItWorks from './pages/HowItWorks';
+import Models from './pages/Models';
 
 export default function App() {
   return (
@@ -16,6 +17,7 @@ export default function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/detector" element={<Detector />} />
+            <Route path="/models" element={<Models />} />
             <Route path="/evaluation" element={<Evaluation />} />
             <Route path="/how-it-works" element={<HowItWorks />} />
           </Routes>

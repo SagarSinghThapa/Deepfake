@@ -93,10 +93,20 @@ class UniversalFakeDetector:
 
         try:
             tensor = self.preprocess(image).unsqueeze(0).to(self.device)
+            
+            if self.device.type == "cuda":
+                torch.cuda.synchronize()
+            import time
+            start_time = time.perf_counter()
+
             with torch.no_grad():
                 feats = self.model.encode_image(tensor)
                 logit = self.fc(feats.float()).item()
                 score = torch.sigmoid(torch.tensor(logit)).item()
+
+            if self.device.type == "cuda":
+                torch.cuda.synchronize()
+            inference_ms = round((time.perf_counter() - start_time) * 1000, 2)
 
             is_ai = score >= self.THRESHOLD
             label = "ai_generated" if is_ai else "real"
@@ -108,7 +118,10 @@ class UniversalFakeDetector:
                 "score": round(score, 4),
                 "raw_logit": round(logit, 4),
                 "threshold": self.THRESHOLD,
-                "model": "UniversalFakeDetect (UnivFD)",
+                "inference_ms": inference_ms,
+                "model": "UniversalFakeDetect",
+                "model_type": "CLIP ViT-L/14 + Linear Head",
+                "training_type": "Pretrained Baseline",
                 "architecture": "CLIP ViT-L/14 + Linear Classification Head",
                 "device": str(self.device),
                 "disclaimer": "This result is model-based evidence, not definitive proof of image authenticity."

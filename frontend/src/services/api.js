@@ -25,6 +25,16 @@ export async function checkHealth() {
   }
 }
 
+export async function getModelsInfo() {
+  try {
+    const res = await fetch(`${API_BASE}/models`);
+    if (!res.ok) throw new Error(`Failed to load models info: status ${res.status}`);
+    return await res.json();
+  } catch (err) {
+    throw new Error(handleApiError(err, 'Could not retrieve models metadata.'));
+  }
+}
+
 export async function getModelInfo() {
   try {
     const res = await fetch(`${API_BASE}/model-info`);
@@ -36,28 +46,86 @@ export async function getModelInfo() {
 }
 
 export async function predictImage(file) {
+  // Uses /predict/compare for full comparative results
+  return predictCompare(file);
+}
+
+export async function predictCustomCNN(file, includeActivations = true) {
   try {
     const formData = new FormData();
     formData.append('file', file);
 
-    const res = await fetch(`${API_BASE}/predict`, {
+    const res = await fetch(`${API_BASE}/predict/custom-cnn?include_activations=${includeActivations}`, {
       method: 'POST',
       body: formData,
     });
 
     const data = await res.json();
     if (!res.ok) {
-      throw new Error(data.detail || 'The detector could not analyze this image.');
+      throw new Error(data.detail || 'Custom CNN could not analyze this image.');
     }
     return data;
   } catch (err) {
-    throw new Error(handleApiError(err, 'The detector could not analyze this image.'));
+    throw new Error(handleApiError(err, 'Custom CNN could not analyze this image.'));
+  }
+}
+
+export async function predictUnivFD(file) {
+  try {
+    const formData = new FormData();
+    formData.append('file', file);
+
+    const res = await fetch(`${API_BASE}/predict/univfd`, {
+      method: 'POST',
+      body: formData,
+    });
+
+    const data = await res.json();
+    if (!res.ok) {
+      throw new Error(data.detail || 'UniversalFakeDetect could not analyze this image.');
+    }
+    return data;
+  } catch (err) {
+    throw new Error(handleApiError(err, 'UniversalFakeDetect could not analyze this image.'));
+  }
+}
+
+export async function predictCompare(file, includeActivations = true) {
+  try {
+    const formData = new FormData();
+    formData.append('file', file);
+
+    const res = await fetch(`${API_BASE}/predict/compare?include_activations=${includeActivations}`, {
+      method: 'POST',
+      body: formData,
+    });
+
+    const data = await res.json();
+    if (!res.ok) {
+      throw new Error(data.detail || 'Dual-model analysis failed on the server.');
+    }
+    return data;
+  } catch (err) {
+    throw new Error(handleApiError(err, 'Dual-model analysis failed on the server.'));
+  }
+}
+
+export async function getEvaluation() {
+  try {
+    const res = await fetch(`${API_BASE}/evaluate/compare`);
+    const data = await res.json();
+    if (!res.ok) {
+      throw new Error(data.detail || 'Failed to retrieve evaluation results.');
+    }
+    return data;
+  } catch (err) {
+    throw new Error(handleApiError(err, 'Unable to load evaluation data.'));
   }
 }
 
 export async function runEvaluation() {
   try {
-    const res = await fetch(`${API_BASE}/evaluate`, {
+    const res = await fetch(`${API_BASE}/evaluate/compare`, {
       method: 'POST',
     });
     const data = await res.json();
@@ -67,18 +135,5 @@ export async function runEvaluation() {
     return data;
   } catch (err) {
     throw new Error(handleApiError(err, 'Failed to complete evaluation experiment.'));
-  }
-}
-
-export async function getEvaluation() {
-  try {
-    const res = await fetch(`${API_BASE}/evaluation`);
-    const data = await res.json();
-    if (!res.ok) {
-      throw new Error(data.detail || 'Failed to retrieve evaluation results.');
-    }
-    return data;
-  } catch (err) {
-    throw new Error(handleApiError(err, 'Unable to load evaluation data.'));
   }
 }

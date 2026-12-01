@@ -1,0 +1,40 @@
+{
+  "dataset_name": "Wang et al. (CVPR 2020) Real vs. ProGAN Benchmark Subset",
+  "source": "frp94/progan_val (Wang et al., CVPR 2020)",
+  "license": "Research & Educational Use",
+  "generators": [
+    "ProGAN (Progressive Growing of GANs)"
+  ],
+  "image_resolution": "256x256 RGB",
+  "categories": [
+    "bicycle",
+    "bus",
+    "motorbike",
+    "sofa",
+    "train",
+    "tvmonitor",
+    "pottedplant",
+    "sheep",
+    "bottle",
+    "boat"
+  ],
+  "protected_eval_images": 20,
+  "leakage_prevented_count": 0,
+  "splits": {
+    "training": {
+      "real": 800,
+      "ai": 800,
+      "total": 1600
+    },
+    "validation": {
+      "real": 200,
+      "ai": 200,
+      "total": 400
+    },
+    "evaluation_held_out": {
+      "real": 10,
+      "ai": 10,
+      "total": 20
+    }
+  }
+}

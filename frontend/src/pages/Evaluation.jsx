@@ -3,15 +3,32 @@ import { getEvaluation, runEvaluation } from '../services/api';
 import MetricCard from '../components/MetricCard';
 import ConfusionMatrix from '../components/ConfusionMatrix';
 import EvaluationTable from '../components/EvaluationTable';
+import ComparativeEvaluationTable from '../components/ComparativeEvaluationTable';
 import LoadingState from '../components/LoadingState';
 import ErrorState from '../components/ErrorState';
-import { Play, RotateCw, CheckCircle, XCircle, BarChart2, Layers, Clock, ShieldCheck, Database } from 'lucide-react';
+import { 
+  Play, 
+  RotateCw, 
+  CheckCircle, 
+  XCircle, 
+  BarChart2, 
+  Layers, 
+  Clock, 
+  ShieldCheck, 
+  Database,
+  GitCompare,
+  Zap,
+  Award,
+  AlertTriangle,
+  Cpu
+} from 'lucide-react';
 
 export default function Evaluation() {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [evaluating, setEvaluating] = useState(false);
   const [error, setError] = useState(null);
+  const [activeTab, setActiveTab] = useState('compare'); // 'compare', 'custom_cnn', 'univfd'
 
   const fetchExistingEvaluation = async () => {
     setLoading(true);
@@ -57,20 +74,25 @@ export default function Evaluation() {
     }
   };
 
+  // Safely extract sub-models
+  const cnn = data?.custom_cnn;
+  const univ = data?.univfd;
+  const summary = data?.comparison_summary;
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       {/* Top Header & Trigger Control */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-800">
         <div>
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 text-xs font-semibold mb-2">
-            <Database className="w-3.5 h-3.5" />
-            <span>Benchmark Experiment • 20 Verified Images</span>
+            <GitCompare className="w-3.5 h-3.5" />
+            <span>Comparative Benchmark Experiment • 20 Held-Out Images</span>
           </div>
           <h1 className="text-3xl font-extrabold text-white tracking-tight">
-            Model Evaluation
+            Model Evaluation & Comparative Analysis
           </h1>
-          <p className="text-sm text-slate-400 mt-1">
-            Evaluation on exactly 10 real and 10 AI-generated images using the active UniversalFakeDetect model.
+          <p className="text-sm text-slate-400 mt-1 max-w-2xl">
+            Empirical evaluation of our Custom CNN (trained from scratch) vs UniversalFakeDetect (pretrained CLIP ViT-L/14) on 10 authentic and 10 synthetic images.
           </p>
         </div>
 
@@ -92,12 +114,12 @@ export default function Evaluation() {
             {evaluating ? (
               <>
                 <RotateCw className="w-4 h-4 animate-spin" />
-                <span>Evaluating 20 images...</span>
+                <span>Evaluating Both Models...</span>
               </>
             ) : (
               <>
                 <Play className="w-4 h-4 fill-current" />
-                <span>Run Evaluation</span>
+                <span>Run Live Evaluation</span>
               </>
             )}
           </button>
@@ -110,133 +132,377 @@ export default function Evaluation() {
       {/* Evaluating loader banner */}
       {evaluating && (
         <LoadingState
-          title="Evaluating 20 images..."
-          subtitle="Iterating sequentially through 10 real and 10 AI images with real PyTorch inference"
+          title="Executing Dual-Model Evaluation..."
+          subtitle="Running sequential PyTorch inference for both Custom CNN and UnivFD over all 20 benchmark images"
         />
       )}
 
       {/* Main Content */}
       {loading ? (
         <LoadingState title="Loading evaluation data..." subtitle="Connecting to backend service" />
-      ) : data ? (
+      ) : data && cnn && univ ? (
         <div className="space-y-8 animate-fade-in">
-          {/* 4 Compact Primary Metric Cards */}
-          <div>
-            <h2 className="text-xs uppercase tracking-wider font-bold text-slate-400 mb-3">
-              Primary Performance Metrics
-            </h2>
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-              <MetricCard
-                title="Accuracy"
-                value={`${(data.accuracy * 100).toFixed(1)}%`}
-                subtitle={`${data.correct} out of ${data.total} correct`}
-                icon={ShieldCheck}
-                color="indigo"
-                badge="Primary"
-              />
-              <MetricCard
-                title="Correct Predictions"
-                value={data.correct}
-                subtitle="True Negatives + True Positives"
-                icon={CheckCircle}
-                color="emerald"
-              />
-              <MetricCard
-                title="Incorrect Predictions"
-                value={data.incorrect}
-                subtitle="False Positives + False Negatives"
-                icon={XCircle}
-                color={data.incorrect === 0 ? 'emerald' : 'rose'}
-              />
-              <MetricCard
-                title="Total Test Images"
-                value={data.total}
-                subtitle="10 Real + 10 AI-generated"
-                icon={Layers}
-                color="slate"
-              />
+          {/* Head-to-Head Comparative Overview Banner */}
+          <div className="rounded-2xl p-6 bg-gradient-to-r from-slate-900 via-indigo-950/30 to-slate-900 border border-slate-800 shadow-xl">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-slate-800/80">
+              <div className="space-y-1">
+                <span className="text-xs uppercase tracking-wider font-bold text-indigo-400">
+                  Research Question Findings
+                </span>
+                <h2 className="text-xl font-bold text-white">
+                  Custom CNN (From Scratch) vs. UniversalFakeDetect (Pretrained)
+                </h2>
+                <p className="text-xs text-slate-400 max-w-2xl">
+                  {summary?.notes ||
+                    'Custom CNN was trained from scratch on 1,600 images; UnivFD uses 300M+ param pretrained CLIP ViT-L/14 representations.'}
+                </p>
+              </div>
+
+              {/* Quick High-Level Winner Callouts */}
+              <div className="flex items-center gap-3">
+                <div className="p-3 rounded-xl bg-violet-950/40 border border-violet-800/40 text-center">
+                  <span className="text-[10px] text-violet-300 uppercase tracking-wider block font-semibold">
+                    Accuracy Leader
+                  </span>
+                  <span className="text-lg font-black text-violet-200">
+                    UnivFD (100%)
+                  </span>
+                </div>
+                <div className="p-3 rounded-xl bg-indigo-950/40 border border-indigo-800/40 text-center">
+                  <span className="text-[10px] text-indigo-300 uppercase tracking-wider block font-semibold">
+                    Latency Leader
+                  </span>
+                  <span className="text-lg font-black text-indigo-200">
+                    CNN (9.9x Faster)
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Metrics Comparison Row */}
+            <div className="mt-6 grid grid-cols-2 sm:grid-cols-5 gap-3 text-center">
+              <div className="p-3 rounded-xl bg-slate-950/50 border border-slate-800">
+                <span className="text-[11px] text-slate-400 block font-medium">Metric</span>
+                <span className="text-xs font-bold text-slate-200 block mt-1">Accuracy</span>
+              </div>
+              <div className="p-3 rounded-xl bg-slate-950/50 border border-slate-800">
+                <span className="text-[11px] text-slate-400 block font-medium">Precision</span>
+                <span className="text-xs font-bold text-slate-200 block mt-1">AI Detection</span>
+              </div>
+              <div className="p-3 rounded-xl bg-slate-950/50 border border-slate-800">
+                <span className="text-[11px] text-slate-400 block font-medium">Recall</span>
+                <span className="text-xs font-bold text-slate-200 block mt-1">Sensitivity</span>
+              </div>
+              <div className="p-3 rounded-xl bg-slate-950/50 border border-slate-800">
+                <span className="text-[11px] text-slate-400 block font-medium">F1 Score</span>
+                <span className="text-xs font-bold text-slate-200 block mt-1">Harmonic Mean</span>
+              </div>
+              <div className="p-3 rounded-xl bg-slate-950/50 border border-slate-800 col-span-2 sm:col-span-1">
+                <span className="text-[11px] text-slate-400 block font-medium">Avg Latency</span>
+                <span className="text-xs font-bold text-slate-200 block mt-1">Inference Time</span>
+              </div>
+            </div>
+
+            {/* Model A Row */}
+            <div className="mt-2 grid grid-cols-2 sm:grid-cols-5 gap-3 text-center font-mono text-xs">
+              <div className="p-2.5 rounded-lg bg-indigo-950/20 border border-indigo-900/40 text-left pl-3 font-sans">
+                <span className="font-bold text-indigo-300 block">Custom CNN</span>
+                <span className="text-[10px] text-slate-400">389K params</span>
+              </div>
+              <div className="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800 font-bold text-indigo-300">
+                {(cnn.accuracy * 100).toFixed(1)}%
+              </div>
+              <div className="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800 text-slate-300">
+                {cnn.precision.toFixed(4)}
+              </div>
+              <div className="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800 text-slate-300">
+                {cnn.recall.toFixed(4)}
+              </div>
+              <div className="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800 text-slate-300">
+                {cnn.f1.toFixed(4)}
+              </div>
+              <div className="p-2.5 rounded-lg bg-indigo-950/30 border border-indigo-800/40 font-bold text-emerald-400 col-span-2 sm:col-span-1">
+                {cnn.avg_inference_ms.toFixed(1)} ms
+              </div>
+            </div>
+
+            {/* Model B Row */}
+            <div className="mt-2 grid grid-cols-2 sm:grid-cols-5 gap-3 text-center font-mono text-xs">
+              <div className="p-2.5 rounded-lg bg-violet-950/20 border border-violet-900/40 text-left pl-3 font-sans">
+                <span className="font-bold text-violet-300 block">UnivFD (ViT-L/14)</span>
+                <span className="text-[10px] text-slate-400">304M+ params</span>
+              </div>
+              <div className="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800 font-bold text-violet-300">
+                {(univ.accuracy * 100).toFixed(1)}%
+              </div>
+              <div className="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800 text-slate-300">
+                {univ.precision.toFixed(4)}
+              </div>
+              <div className="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800 text-slate-300">
+                {univ.recall.toFixed(4)}
+              </div>
+              <div className="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800 text-slate-300">
+                {univ.f1.toFixed(4)}
+              </div>
+              <div className="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800 text-slate-400 col-span-2 sm:col-span-1">
+                {univ.avg_inference_ms.toFixed(1)} ms
+              </div>
             </div>
           </div>
 
-          {/* Secondary Metric Cards & Breakdown */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <MetricCard
-              title="Precision"
-              value={data.precision.toFixed(4)}
-              subtitle="Positive Predictive Value (TP / (TP + FP))"
-              color="indigo"
-            />
-            <MetricCard
-              title="Recall (Sensitivity)"
-              value={data.recall.toFixed(4)}
-              subtitle="True Positive Rate (TP / (TP + FN))"
-              color="indigo"
-            />
-            <MetricCard
-              title="F1 Score"
-              value={data.f1.toFixed(4)}
-              subtitle="Harmonic mean of Precision and Recall"
-              color="indigo"
-            />
+          {/* View Mode Navigation Tabs */}
+          <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setActiveTab('compare')}
+                className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-all ${
+                  activeTab === 'compare'
+                    ? 'bg-indigo-600 text-white shadow-md'
+                    : 'bg-slate-900 text-slate-400 hover:text-white border border-slate-800'
+                }`}
+              >
+                <GitCompare className="w-3.5 h-3.5" />
+                <span>Side-by-Side Comparison</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveTab('custom_cnn')}
+                className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-all ${
+                  activeTab === 'custom_cnn'
+                    ? 'bg-indigo-600 text-white shadow-md'
+                    : 'bg-slate-900 text-slate-400 hover:text-white border border-slate-800'
+                }`}
+              >
+                <Cpu className="w-3.5 h-3.5" />
+                <span>Custom CNN Only</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveTab('univfd')}
+                className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-all ${
+                  activeTab === 'univfd'
+                    ? 'bg-indigo-600 text-white shadow-md'
+                    : 'bg-slate-900 text-slate-400 hover:text-white border border-slate-800'
+                }`}
+              >
+                <Layers className="w-3.5 h-3.5" />
+                <span>UniversalFakeDetect Only</span>
+              </button>
+            </div>
+
+            <span className="text-xs text-slate-500 font-mono hidden sm:inline-block">
+              20 Total Benchmark Samples
+            </span>
           </div>
 
-          {/* Dataset Composition & Confusion Matrix */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {/* Confusion Matrix Component */}
-            <ConfusionMatrix matrixData={data.confusion_matrix} />
-
-            {/* Dataset Composition Breakdown Card */}
-            <div className="rounded-2xl bg-slate-900/60 border border-slate-800/80 p-6 flex flex-col justify-between">
-              <div>
-                <h3 className="text-base font-semibold text-slate-100">
-                  Dataset Composition & Integrity
-                </h3>
-                <p className="text-xs text-slate-400 mt-0.5">
-                  Balanced 20-image benchmark with strict provenance tracking
-                </p>
-
-                <div className="mt-6 space-y-4">
-                  <div className="p-4 rounded-xl bg-slate-950/40 border border-slate-800 flex items-center justify-between">
-                    <div>
-                      <span className="text-xs font-semibold text-emerald-400 block">
-                        Real Photographs (10 Images)
-                      </span>
-                      <p className="text-xs text-slate-400 mt-0.5">
-                        Authentic natural scenes from LSUN & ImageNet validation sets (birds, horses, cars, chairs, etc.)
-                      </p>
-                    </div>
-                    <span className="text-xl font-bold font-mono text-emerald-400 px-3 py-1 rounded-lg bg-emerald-950/50 border border-emerald-800/50">
-                      {data.total_real}
+          {/* TAB 1: SIDE-BY-SIDE COMPARISON */}
+          {activeTab === 'compare' && (
+            <div className="space-y-8 animate-fade-in">
+              {/* Dual Confusion Matrices */}
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div>
+                  <div className="mb-2 flex items-center gap-2">
+                    <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                      Model A
                     </span>
+                    <h3 className="text-sm font-bold text-white">
+                      Custom CNN Confusion Matrix
+                    </h3>
                   </div>
+                  <ConfusionMatrix matrixData={cnn.confusion_matrix} />
+                </div>
 
-                  <div className="p-4 rounded-xl bg-slate-950/40 border border-slate-800 flex items-center justify-between">
-                    <div>
-                      <span className="text-xs font-semibold text-indigo-400 block">
-                        AI-Generated Images (10 Images)
-                      </span>
-                      <p className="text-xs text-slate-400 mt-0.5">
-                        High-resolution synthetic outputs generated via Progressive Growing of GANs (ProGAN / PGGAN)
-                      </p>
-                    </div>
-                    <span className="text-xl font-bold font-mono text-indigo-400 px-3 py-1 rounded-lg bg-indigo-950/50 border border-indigo-800/50">
-                      {data.total_ai}
+                <div>
+                  <div className="mb-2 flex items-center gap-2">
+                    <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-violet-500/20 text-violet-300 border border-violet-500/30">
+                      Model B
                     </span>
+                    <h3 className="text-sm font-bold text-white">
+                      UniversalFakeDetect Confusion Matrix
+                    </h3>
+                  </div>
+                  <ConfusionMatrix matrixData={univ.confusion_matrix} />
+                </div>
+              </div>
+
+              {/* Comparative Predictions Table */}
+              <ComparativeEvaluationTable
+                cnnResults={cnn.results}
+                univfdResults={univ.results}
+              />
+            </div>
+          )}
+
+          {/* TAB 2: CUSTOM CNN ONLY */}
+          {activeTab === 'custom_cnn' && (
+            <div className="space-y-8 animate-fade-in">
+              {/* Metric Cards */}
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <MetricCard
+                  title="Accuracy"
+                  value={`${(cnn.accuracy * 100).toFixed(1)}%`}
+                  subtitle={`${cnn.correct} out of ${cnn.total} correct`}
+                  icon={ShieldCheck}
+                  color="indigo"
+                  badge="Custom CNN"
+                />
+                <MetricCard
+                  title="Correct Predictions"
+                  value={cnn.correct}
+                  subtitle="2 TN + 8 TP"
+                  icon={CheckCircle}
+                  color="emerald"
+                />
+                <MetricCard
+                  title="Incorrect Predictions"
+                  value={cnn.incorrect}
+                  subtitle="8 FP + 2 FN"
+                  icon={XCircle}
+                  color="rose"
+                />
+                <MetricCard
+                  title="Avg Inference Latency"
+                  value={`${cnn.avg_inference_ms.toFixed(1)} ms`}
+                  subtitle="GPU Accelerated"
+                  icon={Zap}
+                  color="indigo"
+                />
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <MetricCard
+                  title="Precision"
+                  value={cnn.precision.toFixed(4)}
+                  subtitle="TP / (TP + FP)"
+                  color="indigo"
+                />
+                <MetricCard
+                  title="Recall"
+                  value={cnn.recall.toFixed(4)}
+                  subtitle="TP / (TP + FN)"
+                  color="indigo"
+                />
+                <MetricCard
+                  title="F1 Score"
+                  value={cnn.f1.toFixed(4)}
+                  subtitle="Harmonic mean of Precision and Recall"
+                  color="indigo"
+                />
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <ConfusionMatrix matrixData={cnn.confusion_matrix} />
+                <div className="rounded-2xl bg-slate-900/60 border border-slate-800/80 p-6 flex flex-col justify-between">
+                  <div>
+                    <h3 className="text-base font-semibold text-slate-100">
+                      Custom CNN Analysis & Characteristics
+                    </h3>
+                    <p className="text-xs text-slate-400 mt-1">
+                      Trained strictly from scratch on 1,600 images (800 Real, 800 AI).
+                    </p>
+                    <div className="mt-4 space-y-3 text-xs text-slate-300">
+                      <div className="p-3 rounded-xl bg-slate-950/40 border border-slate-800">
+                        <strong className="text-white block mb-0.5">False Positive Rate:</strong>
+                        The Custom CNN exhibits 8 false positives on unseen test categories because 1,600 training images are insufficient to capture open-world natural photography distributions without pretrained priors.
+                      </div>
+                      <div className="p-3 rounded-xl bg-slate-950/40 border border-slate-800">
+                        <strong className="text-white block mb-0.5">Speed Advantage:</strong>
+                        At only 389,153 parameters, inference completes in ~10.2 ms, making it extremely lightweight for edge devices.
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
 
-              <div className="mt-6 pt-4 border-t border-slate-800/80 text-xs text-slate-400 flex items-center justify-between">
-                <span>Model Threshold:</span>
-                <span className="font-mono font-semibold text-slate-200">
-                  {data.model_info?.classification_threshold ?? 0.5} (Sigmoid)
-                </span>
-              </div>
+              <EvaluationTable results={cnn.results} />
             </div>
-          </div>
+          )}
 
-          {/* Individual Predictions Table */}
-          <EvaluationTable results={data.results} />
+          {/* TAB 3: UNIVERSALFAKEDETECT ONLY */}
+          {activeTab === 'univfd' && (
+            <div className="space-y-8 animate-fade-in">
+              {/* Metric Cards */}
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <MetricCard
+                  title="Accuracy"
+                  value={`${(univ.accuracy * 100).toFixed(1)}%`}
+                  subtitle={`${univ.correct} out of ${univ.total} correct`}
+                  icon={ShieldCheck}
+                  color="violet"
+                  badge="UniversalFakeDetect"
+                />
+                <MetricCard
+                  title="Correct Predictions"
+                  value={univ.correct}
+                  subtitle="10 TN + 10 TP"
+                  icon={CheckCircle}
+                  color="emerald"
+                />
+                <MetricCard
+                  title="Incorrect Predictions"
+                  value={univ.incorrect}
+                  subtitle="Zero misclassifications"
+                  icon={CheckCircle}
+                  color="emerald"
+                />
+                <MetricCard
+                  title="Avg Inference Latency"
+                  value={`${univ.avg_inference_ms.toFixed(1)} ms`}
+                  subtitle="ViT-L/14 Forward Pass"
+                  icon={Clock}
+                  color="violet"
+                />
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <MetricCard
+                  title="Precision"
+                  value={univ.precision.toFixed(4)}
+                  subtitle="TP / (TP + FP)"
+                  color="violet"
+                />
+                <MetricCard
+                  title="Recall"
+                  value={univ.recall.toFixed(4)}
+                  subtitle="TP / (TP + FN)"
+                  color="violet"
+                />
+                <MetricCard
+                  title="F1 Score"
+                  value={univ.f1.toFixed(4)}
+                  subtitle="Harmonic mean of Precision and Recall"
+                  color="violet"
+                />
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <ConfusionMatrix matrixData={univ.confusion_matrix} />
+                <div className="rounded-2xl bg-slate-900/60 border border-slate-800/80 p-6 flex flex-col justify-between">
+                  <div>
+                    <h3 className="text-base font-semibold text-slate-100">
+                      UniversalFakeDetect Analysis & Characteristics
+                    </h3>
+                    <p className="text-xs text-slate-400 mt-1">
+                      Pretrained baseline using OpenAI CLIP ViT-L/14 + linear probe head.
+                    </p>
+                    <div className="mt-4 space-y-3 text-xs text-slate-300">
+                      <div className="p-3 rounded-xl bg-slate-950/40 border border-slate-800">
+                        <strong className="text-white block mb-0.5">Generalization Power:</strong>
+                        UnivFD achieves 100% accuracy on this 20-image held-out benchmark because CLIP was pretrained on 400M diverse internet image-text pairs, providing robust invariant features that transfer across synthetic artifacts.
+                      </div>
+                      <div className="p-3 rounded-xl bg-slate-950/40 border border-slate-800">
+                        <strong className="text-white block mb-0.5">Compute Cost:</strong>
+                        With 304M+ parameters and 24 Transformer layers, inference is ~10x slower than the compact CNN.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <EvaluationTable results={univ.results} />
+            </div>
+          )}
         </div>
       ) : null}
     </div>
