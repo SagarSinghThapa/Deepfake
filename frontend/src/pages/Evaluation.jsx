@@ -92,7 +92,7 @@ export default function Evaluation() {
             Model Evaluation & Comparative Analysis
           </h1>
           <p className="text-sm text-slate-400 mt-1 max-w-2xl">
-            Empirical evaluation of our Custom CNN (trained from scratch) vs UniversalFakeDetect (pretrained CLIP ViT-L/14) on 10 authentic and 10 synthetic images.
+            Empirical evaluation of Custom CNN V2 (from-scratch experimental baseline) vs. UniversalFakeDetect (pretrained CLIP ViT-L/14) on 10 real and 10 AI-generated held-out images.
           </p>
         </div>
 
@@ -142,38 +142,88 @@ export default function Evaluation() {
         <LoadingState title="Loading evaluation data..." subtitle="Connecting to backend service" />
       ) : data && cnn && univ ? (
         <div className="space-y-8 animate-fade-in">
+          {/* SECTION A: CUSTOM CNN V2 DEVELOPMENT RESULT (VALIDATION RESULT) */}
+          <div className="rounded-2xl p-6 bg-slate-900/60 border border-indigo-500/30 shadow-xl space-y-5">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-800/80">
+              <div>
+                <div className="flex items-center gap-2 mb-1">
+                  <span className="px-2.5 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                    VALIDATION RESULT
+                  </span>
+                  <span className="text-xs font-mono text-slate-400">dataset_v2 • 1,605 Validation Images</span>
+                </div>
+                <h2 className="text-lg font-bold text-white">
+                  Custom CNN V2 Development Result (Best Epoch 19 / 20)
+                </h2>
+                <p className="text-xs text-slate-400 mt-0.5">
+                  Trained from random initialization on 6,375 leakage-free images (2,796,161 parameters). Stopped under early stopping rule (<span className="font-mono text-slate-300">stopped_not_learning</span>).
+                </p>
+              </div>
+              <div className="text-right shrink-0">
+                <span className="text-[10px] uppercase tracking-wider text-slate-400 block">Best Val Accuracy</span>
+                <span className="text-2xl font-black font-mono text-indigo-300">57.57%</span>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3 text-xs">
+              <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800">
+                <span className="text-slate-500 block text-[10px] uppercase font-mono">Val Images</span>
+                <span className="text-base font-bold font-mono text-slate-200">1,605</span>
+              </div>
+              <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800">
+                <span className="text-slate-500 block text-[10px] uppercase font-mono">Precision</span>
+                <span className="text-base font-bold font-mono text-indigo-300">58.1%</span>
+              </div>
+              <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800">
+                <span className="text-slate-500 block text-[10px] uppercase font-mono">Recall</span>
+                <span className="text-base font-bold font-mono text-indigo-300">54.2%</span>
+              </div>
+              <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800">
+                <span className="text-slate-500 block text-[10px] uppercase font-mono">F1 Score</span>
+                <span className="text-base font-bold font-mono text-indigo-300">56.1%</span>
+              </div>
+              <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800 col-span-2">
+                <span className="text-slate-500 block text-[10px] uppercase font-mono">Validation Confusion Matrix</span>
+                <span className="text-xs font-mono text-slate-200 block mt-1">
+                  TN <strong className="text-emerald-400">489</strong> &nbsp;|&nbsp; FP <strong className="text-amber-400">314</strong> &nbsp;|&nbsp; FN <strong className="text-amber-400">367</strong> &nbsp;|&nbsp; TP <strong className="text-indigo-400">435</strong>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* SECTION B: 20-IMAGE HELD-OUT BENCHMARK */}
           {/* Head-to-Head Comparative Overview Banner */}
           <div className="rounded-2xl p-6 bg-gradient-to-r from-slate-900 via-indigo-950/30 to-slate-900 border border-slate-800 shadow-xl">
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-slate-800/80">
               <div className="space-y-1">
                 <span className="text-xs uppercase tracking-wider font-bold text-indigo-400">
-                  Research Question Findings
+                  20-Image Held-Out Benchmark (10 Real + 10 AI)
                 </span>
                 <h2 className="text-xl font-bold text-white">
-                  Custom CNN (From Scratch) vs. UniversalFakeDetect (Pretrained)
+                  Custom CNN V2 (From Scratch) vs. UniversalFakeDetect (Pretrained)
                 </h2>
                 <p className="text-xs text-slate-400 max-w-2xl">
                   {summary?.notes ||
-                    'Custom CNN was trained from scratch on 1,600 images; UnivFD uses 300M+ param pretrained CLIP ViT-L/14 representations.'}
+                    'Custom CNN V2 (2.8M params) was trained from scratch on 6,375 leakage-free images; UnivFD uses pretrained CLIP ViT-L/14 visual representations.'}
                 </p>
               </div>
 
-              {/* Quick High-Level Winner Callouts */}
+              {/* Quick High-Level Callouts */}
               <div className="flex items-center gap-3">
                 <div className="p-3 rounded-xl bg-violet-950/40 border border-violet-800/40 text-center">
                   <span className="text-[10px] text-violet-300 uppercase tracking-wider block font-semibold">
-                    Accuracy Leader
+                    20-Image Benchmark
                   </span>
-                  <span className="text-lg font-black text-violet-200">
-                    UnivFD (100%)
+                  <span className="text-base font-black text-violet-200">
+                    UnivFD: {(univ.accuracy * 100).toFixed(0)}% ({univ.correct}/{univ.total})
                   </span>
                 </div>
                 <div className="p-3 rounded-xl bg-indigo-950/40 border border-indigo-800/40 text-center">
                   <span className="text-[10px] text-indigo-300 uppercase tracking-wider block font-semibold">
-                    Latency Leader
+                    Inference Speed
                   </span>
-                  <span className="text-lg font-black text-indigo-200">
-                    CNN (9.9x Faster)
+                  <span className="text-base font-black text-indigo-200">
+                    CNN V2: {(univ.avg_inference_ms / Math.max(cnn.avg_inference_ms, 0.1)).toFixed(1)}x Faster
                   </span>
                 </div>
               </div>
@@ -206,8 +256,8 @@ export default function Evaluation() {
             {/* Model A Row */}
             <div className="mt-2 grid grid-cols-2 sm:grid-cols-5 gap-3 text-center font-mono text-xs">
               <div className="p-2.5 rounded-lg bg-indigo-950/20 border border-indigo-900/40 text-left pl-3 font-sans">
-                <span className="font-bold text-indigo-300 block">Custom CNN</span>
-                <span className="text-[10px] text-slate-400">389K params</span>
+                <span className="font-bold text-indigo-300 block">Custom CNN V2</span>
+                <span className="text-[10px] text-slate-400">2,796,161 params</span>
               </div>
               <div className="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800 font-bold text-indigo-300">
                 {(cnn.accuracy * 100).toFixed(1)}%
@@ -230,7 +280,7 @@ export default function Evaluation() {
             <div className="mt-2 grid grid-cols-2 sm:grid-cols-5 gap-3 text-center font-mono text-xs">
               <div className="p-2.5 rounded-lg bg-violet-950/20 border border-violet-900/40 text-left pl-3 font-sans">
                 <span className="font-bold text-violet-300 block">UnivFD (ViT-L/14)</span>
-                <span className="text-[10px] text-slate-400">304M+ params</span>
+                <span className="text-[10px] text-slate-400">Pretrained Baseline</span>
               </div>
               <div className="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800 font-bold text-violet-300">
                 {(univ.accuracy * 100).toFixed(1)}%
@@ -350,14 +400,14 @@ export default function Evaluation() {
                 <MetricCard
                   title="Correct Predictions"
                   value={cnn.correct}
-                  subtitle="2 TN + 8 TP"
+                  subtitle={`${cnn.confusion_matrix.tn} TN + ${cnn.confusion_matrix.tp} TP`}
                   icon={CheckCircle}
                   color="emerald"
                 />
                 <MetricCard
                   title="Incorrect Predictions"
                   value={cnn.incorrect}
-                  subtitle="8 FP + 2 FN"
+                  subtitle={`${cnn.confusion_matrix.fp} FP + ${cnn.confusion_matrix.fn} FN`}
                   icon={XCircle}
                   color="rose"
                 />
@@ -396,19 +446,19 @@ export default function Evaluation() {
                 <div className="rounded-2xl bg-slate-900/60 border border-slate-800/80 p-6 flex flex-col justify-between">
                   <div>
                     <h3 className="text-base font-semibold text-slate-100">
-                      Custom CNN Analysis & Characteristics
+                      Custom CNN V2 Analysis &amp; Characteristics
                     </h3>
                     <p className="text-xs text-slate-400 mt-1">
-                      Trained strictly from scratch on 1,600 images (800 Real, 800 AI).
+                      Trained strictly from scratch on 6,375 leakage-free images (dataset_v2), achieving 57.57% best validation accuracy on 1,605 validation images.
                     </p>
                     <div className="mt-4 space-y-3 text-xs text-slate-300">
                       <div className="p-3 rounded-xl bg-slate-950/40 border border-slate-800">
-                        <strong className="text-white block mb-0.5">False Positive Rate:</strong>
-                        The Custom CNN exhibits 8 false positives on unseen test categories because 1,600 training images are insufficient to capture open-world natural photography distributions without pretrained priors.
+                        <strong className="text-white block mb-0.5">Generalization Limit:</strong>
+                        On the 20-image held-out benchmark, Custom CNN V2 achieves {(cnn.accuracy * 100).toFixed(1)}% ({cnn.correct}/{cnn.total}), demonstrating that learning generalizable synthetic-image artifacts directly from limited data and random initialization is difficult.
                       </div>
                       <div className="p-3 rounded-xl bg-slate-950/40 border border-slate-800">
                         <strong className="text-white block mb-0.5">Speed Advantage:</strong>
-                        At only 389,153 parameters, inference completes in ~10.2 ms, making it extremely lightweight for edge devices.
+                        With 2,796,161 parameters (High-Pass Stem + 4 Residual Stages), inference completes in ~{cnn.avg_inference_ms.toFixed(1)} ms.
                       </div>
                     </div>
                   </div>
@@ -503,6 +553,13 @@ export default function Evaluation() {
               <EvaluationTable results={univ.results} />
             </div>
           )}
+          {/* Benchmark Limitation Notice */}
+          <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-300 text-xs flex items-center gap-2.5">
+            <AlertTriangle className="w-4 h-4 shrink-0" />
+            <span>
+              <strong>Benchmark Limitation:</strong> This 20-image set is a small experimental benchmark and does not establish real-world detector accuracy.
+            </span>
+          </div>
         </div>
       ) : null}
     </div>

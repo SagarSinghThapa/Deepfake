@@ -22,18 +22,18 @@ export default function Home() {
       <section className="text-center max-w-4xl mx-auto px-4 space-y-6">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 text-xs font-semibold">
           <GitCompare className="w-4 h-4" />
-          <span>DeepVision V2 • Comparative AI Image Detection Platform</span>
+          <span>DeepVision • AI-Generated Image Detection &amp; Evaluation Platform</span>
         </div>
 
         <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight">
-          Two Detection Models.<br />
+          Two Models.<br />
           <span className="bg-gradient-to-r from-indigo-400 via-violet-400 to-indigo-300 bg-clip-text text-transparent">
-            One Definitive Comparison.
+            Two Approaches.
           </span>
         </h1>
 
         <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto">
-          Explore how a <strong>Custom CNN trained from scratch</strong> compares against the 304M+ parameter <strong>UniversalFakeDetect (CLIP ViT-L/14)</strong> foundation baseline in detecting synthetic imagery.
+          Compare a <strong>Custom CNN V2 trained from scratch</strong> (high-pass stem + residual stages, 2.8M params) against the pretrained <strong>UniversalFakeDetect (CLIP ViT-L/14)</strong> baseline for synthetic image detection.
         </p>
 
         {/* CTA Buttons */}
@@ -87,53 +87,53 @@ export default function Home() {
             <span>Architectural Head-to-Head</span>
           </div>
           <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
-            Two Radically Different Approaches
+            TWO MODELS. TWO APPROACHES.
           </h2>
           <p className="text-sm text-slate-400 mt-1 max-w-xl mx-auto">
-            Comparing end-to-end task-specific training against foundation-scale transfer learning.
+            Comparing end-to-end from-scratch residual training against pretrained CLIP visual representations.
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {/* Model A: Custom CNN */}
+          {/* Model A: Custom CNN V2 */}
           <div className="rounded-2xl p-6 bg-slate-900/70 border border-indigo-500/30 shadow-xl flex flex-col justify-between hover:border-indigo-500/50 transition-all">
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <span className="px-2.5 py-1 rounded-lg text-xs font-bold uppercase tracking-wide bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
-                  Model A • Built For This Project
+                  FROM-SCRATCH EXPERIMENT
                 </span>
                 <span className="text-xs font-mono text-emerald-400 flex items-center gap-1">
-                  <Zap className="w-3.5 h-3.5" /> 10.2 ms Latency
+                  <Zap className="w-3.5 h-3.5" /> ~16 ms Latency
                 </span>
               </div>
 
               <div>
-                <h3 className="text-xl font-bold text-white">Custom CNN</h3>
+                <h3 className="text-xl font-bold text-white">CUSTOM CNN V2</h3>
                 <p className="text-xs text-indigo-300 font-mono mt-0.5">
-                  Trained From Scratch • No Pretrained Weights
+                  High-Pass Stem + Residual CNN • 2.8M Parameters
                 </p>
               </div>
 
               <p className="text-xs text-slate-300 leading-relaxed">
-                A custom 4-block convolutional network designed specifically for 224×224 images. Trained end-to-end with AdamW on 1,600 balanced images without transfer learning.
+                A custom residual CNN trained from random initialization on 6,375 leakage-free images to investigate whether synthetic artifacts can be learned directly without transfer learning.
               </p>
 
               <div className="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800 space-y-2 text-xs">
                 <div className="flex justify-between">
                   <span className="text-slate-400">Parameter Count:</span>
-                  <span className="font-mono text-white font-semibold">389,153 params</span>
+                  <span className="font-mono text-white font-semibold">2,796,161 (2.8M)</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-400">Feature Extraction:</span>
-                  <span className="font-mono text-slate-300">4 Conv Blocks (32→256)</span>
+                  <span className="font-mono text-slate-300">High-Pass + 4 ResStages</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-400">Benchmark Accuracy:</span>
-                  <span className="font-mono text-indigo-300 font-bold">50.0% (10/20)</span>
+                  <span className="text-slate-400">Best Validation Accuracy:</span>
+                  <span className="font-mono text-indigo-300 font-bold">57.57% (1,605 val)</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-400">Key Strength:</span>
-                  <span className="text-emerald-400 font-semibold">Ultra-fast edge inference</span>
+                  <span className="text-slate-400">Role:</span>
+                  <span className="text-indigo-300 font-semibold">Experimental Baseline</span>
                 </div>
               </div>
             </div>
@@ -144,7 +144,7 @@ export default function Home() {
                 to="/models"
                 className="text-xs font-bold text-indigo-400 hover:text-indigo-300 inline-flex items-center gap-1"
               >
-                <span>View Signal Flow</span>
+                <span>Explore Architecture</span>
                 <span>&rarr;</span>
               </Link>
             </div>
@@ -155,40 +155,40 @@ export default function Home() {
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <span className="px-2.5 py-1 rounded-lg text-xs font-bold uppercase tracking-wide bg-violet-500/20 text-violet-300 border border-violet-500/30">
-                  Model B • Pretrained Baseline
+                  PRETRAINED BASELINE
                 </span>
                 <span className="text-xs font-mono text-violet-400 flex items-center gap-1">
-                  <Activity className="w-3.5 h-3.5" /> 100.8 ms Latency
+                  <Activity className="w-3.5 h-3.5" /> ~89 ms Latency
                 </span>
               </div>
 
               <div>
-                <h3 className="text-xl font-bold text-white">UniversalFakeDetect</h3>
+                <h3 className="text-xl font-bold text-white">UNIVERSALFAKEDETECT</h3>
                 <p className="text-xs text-violet-300 font-mono mt-0.5">
                   CLIP ViT-L/14 Backbone • CVPR 2023
                 </p>
               </div>
 
               <p className="text-xs text-slate-300 leading-relaxed">
-                State-of-the-art universal detector by Ojha et al. Operates on frozen OpenAI CLIP vision representations, extracting subtle generative frequency artifacts across architectures.
+                Published pretrained detector by Ojha et al. Uses OpenAI&apos;s frozen CLIP ViT-L/14 visual representations (768-D) with a linear detection head.
               </p>
 
               <div className="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800 space-y-2 text-xs">
                 <div className="flex justify-between">
-                  <span className="text-slate-400">Parameter Count:</span>
-                  <span className="font-mono text-white font-semibold">304,000,000+ params</span>
+                  <span className="text-slate-400">Backbone:</span>
+                  <span className="font-mono text-white font-semibold">CLIP ViT-L/14</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-400">Feature Extraction:</span>
-                  <span className="font-mono text-slate-300">24 Vision Transformer Layers</span>
+                  <span className="font-mono text-slate-300">24 ViT Layers → 768-D</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-400">Benchmark Accuracy:</span>
+                  <span className="text-slate-400">20-Image Benchmark:</span>
                   <span className="font-mono text-violet-300 font-bold">100.0% (20/20)</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-400">Key Strength:</span>
-                  <span className="text-violet-300 font-semibold">Universal generalization</span>
+                  <span className="text-slate-400">Role:</span>
+                  <span className="text-violet-300 font-semibold">Pretrained Detector</span>
                 </div>
               </div>
             </div>
@@ -199,7 +199,7 @@ export default function Home() {
                 to="/models"
                 className="text-xs font-bold text-violet-400 hover:text-violet-300 inline-flex items-center gap-1"
               >
-                <span>View ViT Patches</span>
+                <span>Explore Architecture</span>
                 <span>&rarr;</span>
               </Link>
             </div>

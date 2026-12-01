@@ -28,8 +28,8 @@ export default function ComparePredictionCards({ result, onReset }) {
   const univIsAi = univfd.label === 'ai_generated';
 
   // Compute speed difference
-  const cnnTime = custom_cnn.inference_time_ms || 10;
-  const univTime = univfd.inference_time_ms || 100;
+  const cnnTime = custom_cnn.inference_ms || custom_cnn.inference_time_ms || 16;
+  const univTime = univfd.inference_ms || univfd.inference_time_ms || 88;
   const speedup = (univTime / Math.max(cnnTime, 0.1)).toFixed(1);
 
   return (
@@ -63,14 +63,16 @@ export default function ComparePredictionCards({ result, onReset }) {
           <div>
             <div className="flex items-center gap-2">
               <span className="text-xs uppercase tracking-wider font-bold">
-                {agreement ? 'Consensus Reached' : 'Architectural Divergence'}
+                {agreement ? '✓ Models Agree' : '! Models Disagree'}
               </span>
               <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-slate-900/60 border border-slate-700/60">
-                {agreement ? '100% Agreement' : 'Conflicting Signals'}
+                {agreement ? 'Same Classification' : 'Divergent Signals'}
               </span>
             </div>
             <p className="text-sm font-semibold mt-0.5 text-slate-100">
-              {agreement_text}
+              {agreement
+                ? `Both models classify this image as ${custom_cnn.display_label}.`
+                : 'Different architectures can respond differently to the same image. Predictions should be treated as evidence rather than definitive proof of authenticity.'}
             </p>
           </div>
         </div>
@@ -100,10 +102,10 @@ export default function ComparePredictionCards({ result, onReset }) {
             <div className="flex items-center justify-between gap-2 pb-4 border-b border-slate-800/80">
               <div className="flex items-center gap-2">
                 <span className="px-2.5 py-1 rounded-lg text-xs font-bold uppercase tracking-wide bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
-                  Model A
+                  EXPERIMENTAL BASELINE
                 </span>
                 <span className="text-xs font-medium text-slate-400">
-                  Our Project Architecture
+                  From Scratch
                 </span>
               </div>
               <span className="text-[11px] font-mono text-slate-400 bg-slate-900/60 px-2 py-0.5 rounded border border-slate-800 flex items-center gap-1">
@@ -115,13 +117,13 @@ export default function ComparePredictionCards({ result, onReset }) {
             {/* Model Name */}
             <div className="mt-4">
               <h3 className="text-xl font-bold text-white flex items-center gap-2">
-                <span>Custom CNN</span>
+                <span>Custom CNN V2</span>
                 <span className="text-[10px] px-2 py-0.5 rounded font-mono font-normal bg-slate-800 text-slate-300 border border-slate-700">
-                  From Scratch
+                  2.8M params
                 </span>
               </h3>
               <p className="text-xs text-slate-400 mt-0.5">
-                4 Conv Blocks • BatchNorm • MaxPool • Global Avg Pool • 389,153 params
+                From-scratch model — 57.57% best validation accuracy.
               </p>
             </div>
 
@@ -169,9 +171,9 @@ export default function ComparePredictionCards({ result, onReset }) {
                 </span>
               </div>
               <div className="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800">
-                <span className="text-slate-500 block text-[10px] font-sans">Training Origin</span>
-                <span className="font-semibold text-indigo-300">
-                  1,600 Images (Scratch)
+                <span className="text-slate-500 block text-[10px] font-sans">Compute Device</span>
+                <span className="font-semibold text-indigo-300 uppercase">
+                  {custom_cnn.device || 'CPU'}
                 </span>
               </div>
             </div>
@@ -224,10 +226,10 @@ export default function ComparePredictionCards({ result, onReset }) {
             <div className="flex items-center justify-between gap-2 pb-4 border-b border-slate-800/80">
               <div className="flex items-center gap-2">
                 <span className="px-2.5 py-1 rounded-lg text-xs font-bold uppercase tracking-wide bg-violet-500/20 text-violet-300 border border-violet-500/30">
-                  Model B
+                  PRETRAINED BASELINE
                 </span>
                 <span className="text-xs font-medium text-slate-400">
-                  Pretrained Baseline
+                  CLIP ViT-L/14
                 </span>
               </div>
               <span className="text-[11px] font-mono text-slate-400 bg-slate-900/60 px-2 py-0.5 rounded border border-slate-800 flex items-center gap-1">
@@ -245,7 +247,7 @@ export default function ComparePredictionCards({ result, onReset }) {
                 </span>
               </h3>
               <p className="text-xs text-slate-400 mt-0.5">
-                Ojha et al. (CVPR 2023) • CLIP Visual Backbone • 304M+ parameters
+                CLIP ViT-L/14-based pretrained detector (Ojha et al., CVPR 2023).
               </p>
             </div>
 
@@ -293,9 +295,9 @@ export default function ComparePredictionCards({ result, onReset }) {
                 </span>
               </div>
               <div className="p-2.5 rounded-lg bg-slate-900/60 border border-slate-800">
-                <span className="text-slate-500 block text-[10px] font-sans">Backbone</span>
-                <span className="font-semibold text-violet-300">
-                  OpenAI CLIP ViT-L/14
+                <span className="text-slate-500 block text-[10px] font-sans">Compute Device</span>
+                <span className="font-semibold text-violet-300 uppercase">
+                  {univfd.device || 'CPU'}
                 </span>
               </div>
             </div>

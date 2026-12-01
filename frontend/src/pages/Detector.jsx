@@ -68,7 +68,7 @@ export default function Detector() {
           Image Authenticity Detector
         </h1>
         <p className="text-sm text-slate-400 max-w-xl mx-auto">
-          Upload any image to test it against our Custom CNN (trained from scratch) and the pretrained UniversalFakeDetect baseline simultaneously.
+          Upload an image to evaluate it simultaneously with Custom CNN V2 (from-scratch experimental baseline) and UniversalFakeDetect (pretrained CLIP ViT-L/14 baseline).
         </p>
       </div>
 
@@ -97,7 +97,7 @@ export default function Detector() {
             }`}
           >
             <Cpu className="w-3.5 h-3.5" />
-            <span>Custom CNN Only</span>
+            <span>Custom CNN V2 Only</span>
           </button>
           <button
             type="button"
@@ -167,10 +167,10 @@ export default function Detector() {
                 title="Analyzing image..."
                 subtitle={
                   mode === 'compare'
-                    ? 'Executing Custom CNN (389K params) and UniversalFakeDetect (CLIP ViT-L/14) simultaneously'
+                    ? 'Validating image → Running Custom CNN V2 → Running UniversalFakeDetect → Comparing results'
                     : mode === 'custom_cnn'
-                    ? 'Passing through 4-stage Custom CNN feature hierarchy'
-                    : 'Extracting CLIP ViT-L/14 features and UnivFD classification head'
+                    ? 'Validating image → Passing through Custom CNN V2 (High-Pass Stem + 4 Residual Stages)'
+                    : 'Validating image → Extracting CLIP ViT-L/14 features → Running UnivFD linear head'
                 }
               />
             )}

@@ -59,9 +59,9 @@ export default function ComparativeEvaluationTable({ cnnResults = [], univfdResu
             <Filter className="w-3.5 h-3.5" /> Filter:
           </span>
           {[
-            { id: 'all', label: `All (20)` },
-            { id: 'disagree', label: 'Disagreements (10)' },
-            { id: 'agree', label: 'Consensus (10)' },
+            { id: 'all', label: `All (${merged.length})` },
+            { id: 'disagree', label: `Disagreements (${merged.filter((m) => !m.agreement).length})` },
+            { id: 'agree', label: `Consensus (${merged.filter((m) => m.agreement).length})` },
             { id: 'real', label: '10 Real' },
             { id: 'ai', label: '10 AI' },
           ].map((btn) => (

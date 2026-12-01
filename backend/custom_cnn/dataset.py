@@ -34,9 +34,26 @@ def build_train_transform(augment: str = "v2") -> transforms.Compose:
     ])
 
 
+class SafeCenterCrop224:
+    """CenterCrop(224) that upscales images smaller than 224px on the short side to avoid zero-padding."""
+    def __init__(self, size: int = 224):
+        self.size = size
+        self.crop = transforms.CenterCrop(size)
+
+    def __call__(self, image: Image.Image) -> Image.Image:
+        w, h = image.size
+        if min(w, h) < self.size:
+            scale = self.size / float(min(w, h))
+            image = image.resize(
+                (max(self.size, int(round(w * scale))), max(self.size, int(round(h * scale)))),
+                resample=Image.BICUBIC,
+            )
+        return self.crop(image)
+
+
 def build_eval_transform() -> transforms.Compose:
     return transforms.Compose([
-        transforms.CenterCrop(224),
+        SafeCenterCrop224(224),
         transforms.ToTensor(),
         transforms.Normalize(mean=IMAGENET_MEAN, std=IMAGENET_STD),
     ])

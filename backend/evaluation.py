@@ -146,7 +146,7 @@ def run_comparative_evaluation() -> Dict[str, Any]:
     custom_cnn = get_custom_cnn_detector()
 
     univfd_eval = evaluate_single_model_on_benchmark(univfd, "UniversalFakeDetect (Pretrained Baseline)")
-    cnn_eval = evaluate_single_model_on_benchmark(custom_cnn, "Custom CNN (Trained From Scratch)")
+    cnn_eval = evaluate_single_model_on_benchmark(custom_cnn, "Custom CNN V2 (From-Scratch Experimental Baseline)")
 
     comparison_data = {
         "timestamp": datetime.now(timezone.utc).isoformat(),
@@ -158,10 +158,10 @@ def run_comparative_evaluation() -> Dict[str, Any]:
         "custom_cnn": cnn_eval,
         "univfd": univfd_eval,
         "comparison_summary": {
-            "higher_accuracy_model": "UniversalFakeDetect" if univfd_eval["accuracy"] >= cnn_eval["accuracy"] else "Custom CNN",
+            "higher_accuracy_model": "UniversalFakeDetect" if univfd_eval["accuracy"] >= cnn_eval["accuracy"] else "Custom CNN V2",
             "accuracy_difference": round(abs(univfd_eval["accuracy"] - cnn_eval["accuracy"]), 4),
-            "faster_model": "Custom CNN" if cnn_eval["avg_inference_ms"] <= univfd_eval["avg_inference_ms"] else "UniversalFakeDetect",
-            "notes": "Custom CNN was trained from scratch on 1,600 images; UnivFD uses 300M+ param pretrained CLIP ViT-L/14 representations."
+            "faster_model": "Custom CNN V2" if cnn_eval["avg_inference_ms"] <= univfd_eval["avg_inference_ms"] else "UniversalFakeDetect",
+            "notes": "Custom CNN V2 (2.8M params) was trained from scratch on 6,375 leakage-free images (dataset_v2); UnivFD uses pretrained CLIP ViT-L/14 visual representations."
         }
     }
 

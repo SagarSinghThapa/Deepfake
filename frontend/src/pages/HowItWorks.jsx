@@ -65,7 +65,7 @@ export default function HowItWorks() {
           </h2>
         </div>
         <p className="text-sm text-slate-300 leading-relaxed">
-          Synthetic imagery refers to pictures generated or manipulated by artificial intelligence algorithms rather than captured through an optical camera sensor. Modern generative architectures produce photorealistic scenes by learning statistical visual distributions from vast image datasets:
+          Deepfakes are synthetic or manipulated media generated using AI techniques such as GANs and diffusion-based methods. This project does not create deepfakes or impersonate real people. It focuses only on detection and evaluation of synthetic imagery.
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
@@ -109,22 +109,22 @@ export default function HowItWorks() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {/* Custom CNN Detail */}
+          {/* Custom CNN V2 Detail */}
           <div className="p-5 rounded-xl bg-slate-950/60 border border-indigo-500/30 space-y-3">
             <div className="flex items-center justify-between">
               <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-indigo-500/20 text-indigo-300">
-                Model A • Custom CNN
+                CUSTOM CNN V2 • EXPERIMENTAL BASELINE
               </span>
-              <span className="text-[11px] font-mono text-slate-400">389,153 params</span>
+              <span className="text-[11px] font-mono text-slate-400">2,796,161 params</span>
             </div>
             <h3 className="text-base font-bold text-white">Trained Strictly From Scratch</h3>
             <p className="text-xs text-slate-300 leading-relaxed">
-              Designed specifically for this university project. Employs 4 convolutional blocks (Conv3x3 &rarr; BatchNorm &rarr; ReLU &rarr; MaxPool2d) expanding from 3 to 256 channels, followed by Global Average Pooling, Dropout (0.4), and a Linear output projection.
+              A custom residual CNN trained from random initialization to investigate whether real-vs-AI visual artifacts can be learned directly from a limited leakage-free dataset. Uses a fixed High-Pass Stem (x - blur(x)) followed by 4 residual stages (2 blocks/stage, widths 32/64/128/256), Global Average Pooling, Dropout (0.3), and a Linear output head.
             </p>
             <div className="pt-2 border-t border-slate-800 text-[11px] text-slate-400 space-y-1">
-              <div><strong>Training Split:</strong> 1,600 images (800 Real, 800 AI)</div>
-              <div><strong>Optimizer:</strong> AdamW (lr=1e-4, weight_decay=1e-2)</div>
-              <div><strong>Inference Speed:</strong> ~10.2 ms on CUDA</div>
+              <div><strong>Training / Val Split:</strong> 6,375 train / 1,605 val (dataset_v2)</div>
+              <div><strong>Optimizer &amp; Schedule:</strong> AdamW (lr=1e-3), Cosine schedule, bf16 autocast</div>
+              <div><strong>Best Val Accuracy:</strong> 57.57% (Epoch 19, stopped under early-stop rule)</div>
               <div><strong>Pretrained Weights:</strong> NONE (Zero transfer learning)</div>
             </div>
           </div>
@@ -133,21 +133,60 @@ export default function HowItWorks() {
           <div className="p-5 rounded-xl bg-slate-950/60 border border-violet-500/30 space-y-3">
             <div className="flex items-center justify-between">
               <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-violet-500/20 text-violet-300">
-                Model B • UnivFD Baseline
+                UNIVERSALFAKEDETECT • PUBLISHED BASELINE
               </span>
-              <span className="text-[11px] font-mono text-slate-400">304M+ params</span>
+              <span className="text-[11px] font-mono text-slate-400">CLIP ViT-L/14</span>
             </div>
-            <h3 className="text-base font-bold text-white">CLIP ViT-L/14 Foundation Backbone</h3>
+            <h3 className="text-base font-bold text-white">Pretrained Transformer Visual Features</h3>
             <p className="text-xs text-slate-300 leading-relaxed">
-              Based on the seminal CVPR 2023 work by Ojha et al. Operates on frozen representations extracted by OpenAI's CLIP Vision Transformer (24 layers, 16×16 patch tokens), projecting 768-dim multimodal embeddings through a single calibrated linear probe head.
+              Published pretrained detector by Ojha et al. (CVPR 2023). Extracts raw un-normalized 768-D visual representations from OpenAI&apos;s frozen CLIP ViT-L/14 Vision Transformer (24 layers, 224×224 CenterCrop + CLIP normalization) and classifies via a pretrained linear detection head.
             </p>
             <div className="pt-2 border-t border-slate-800 text-[11px] text-slate-400 space-y-1">
-              <div><strong>Pretrained Corpus:</strong> 400M internet image-text pairs</div>
-              <div><strong>Inference Speed:</strong> ~100.8 ms on CUDA</div>
-              <div><strong>Benchmark Accuracy:</strong> 100.0% (20/20)</div>
-              <div><strong>Role:</strong> Golden Pretrained Comparative Standard</div>
+              <div><strong>Feature Space:</strong> 768-D Transformer visual representation</div>
+              <div><strong>20-Image Benchmark:</strong> 100% on this 20-image benchmark</div>
+              <div><strong>Role:</strong> Pretrained Detector Baseline</div>
             </div>
           </div>
+        </div>
+
+        {/* Clean Model Comparison Table */}
+        <div className="overflow-x-auto rounded-xl border border-slate-800 bg-slate-950/60">
+          <table className="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr className="border-b border-slate-800 bg-slate-900/70 text-slate-400 uppercase text-[11px]">
+                <th className="py-3 px-4">Attribute</th>
+                <th className="py-3 px-4 text-indigo-300">Custom CNN V2</th>
+                <th className="py-3 px-4 text-violet-300">UniversalFakeDetect</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-800/70 text-slate-300">
+              <tr>
+                <td className="py-2.5 px-4 font-semibold text-slate-200">Architecture</td>
+                <td className="py-2.5 px-4">High-Pass Stem + Residual CNN (2.8M params)</td>
+                <td className="py-2.5 px-4">CLIP ViT-L/14 + Linear Head</td>
+              </tr>
+              <tr>
+                <td className="py-2.5 px-4 font-semibold text-slate-200">Training</td>
+                <td className="py-2.5 px-4">From Scratch (6,375 train / 1,605 val)</td>
+                <td className="py-2.5 px-4">Pretrained</td>
+              </tr>
+              <tr>
+                <td className="py-2.5 px-4 font-semibold text-slate-200">Feature Type</td>
+                <td className="py-2.5 px-4">Local convolutional / high-frequency features</td>
+                <td className="py-2.5 px-4">Transformer visual representation (768-D)</td>
+              </tr>
+              <tr>
+                <td className="py-2.5 px-4 font-semibold text-slate-200">Role</td>
+                <td className="py-2.5 px-4">Experimental Baseline</td>
+                <td className="py-2.5 px-4">Pretrained Detector</td>
+              </tr>
+              <tr>
+                <td className="py-2.5 px-4 font-semibold text-slate-200">Validation / Benchmark</td>
+                <td className="py-2.5 px-4 font-mono">57.57% val | 45.0% (9/20) benchmark</td>
+                <td className="py-2.5 px-4 font-mono">100% (20/20) on this 20-image benchmark</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
 
         <div className="p-4 rounded-xl bg-slate-950/70 border border-slate-800 text-xs text-slate-400 leading-relaxed flex items-start gap-2.5">
@@ -175,20 +214,20 @@ export default function HowItWorks() {
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs font-mono">
           <div className="p-3.5 rounded-xl bg-slate-950/50 border border-slate-800">
-            <span className="text-indigo-400 font-bold block text-sm">Training Set</span>
-            <span className="text-slate-200 mt-1 block">1,600 Images</span>
+            <span className="text-indigo-400 font-bold block text-sm">Training Set (dataset_v2)</span>
+            <span className="text-slate-200 mt-1 block">6,375 Images</span>
             <span className="text-slate-400 text-[11px] block mt-0.5 font-sans">
-              800 Real + 800 AI across 10 distinct categories.
+              3,187 Real + 3,188 AI across 20 ProGAN categories.
             </span>
           </div>
           <div className="p-3.5 rounded-xl bg-slate-950/50 border border-slate-800">
-            <span className="text-indigo-400 font-bold block text-sm">Validation Set</span>
-            <span className="text-slate-200 mt-1 block">400 Images</span>
+            <span className="text-indigo-400 font-bold block text-sm">Validation Set (dataset_v2)</span>
+            <span className="text-slate-200 mt-1 block">1,605 Images</span>
             <span className="text-slate-400 text-[11px] block mt-0.5 font-sans">
-              200 Real + 200 AI used for epoch checkpointing.
+              803 Real + 802 AI used for early stopping and checkpointing.
             </span>
           </div>
-          <div className="p-3.5 rounded-xl bg-slate-950/50 border border-slate-800">
+          <div className="p-3.5 rounded-xl bg-emerald-950/20 border border-emerald-800/40">
             <span className="text-emerald-400 font-bold block text-sm">Held-Out Benchmark</span>
             <span className="text-slate-200 mt-1 block">20 Images</span>
             <span className="text-slate-400 text-[11px] block mt-0.5 font-sans">
@@ -200,7 +239,7 @@ export default function HowItWorks() {
         <div className="p-3.5 rounded-xl bg-emerald-950/20 border border-emerald-800/40 text-emerald-300 text-xs flex items-center gap-2">
           <CheckCircle2 className="w-4 h-4 shrink-0" />
           <span>
-            <strong>Data Leakage Audit:</strong> SHA-256 hash checks confirmed zero file overlap between training, validation, and the 20 benchmark test samples.
+            <strong>Data Leakage Audit:</strong> Exact SHA-256 and perceptual dHash verification confirmed 0 overlapping images across training, validation, and the 20-image benchmark.
           </span>
         </div>
       </section>
@@ -219,22 +258,22 @@ export default function HowItWorks() {
 
         <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-400">
           <li className="p-3 rounded-xl bg-slate-950/40 border border-slate-800/80">
-            <strong className="text-slate-200 block mb-0.5">Unseen Generative Models:</strong> Novel diffusion architectures or custom checkpoints not represented in training distributions.
+            <strong className="text-slate-200 block mb-0.5">No Universal Detector:</strong> No detector works reliably on every generator; new or unseen generators can cause false negatives.
           </li>
           <li className="p-3 rounded-xl bg-slate-950/40 border border-slate-800/80">
-            <strong className="text-slate-200 block mb-0.5">Lossy Compression:</strong> Heavy JPEG recompression (e.g. social media uploads) strips high-frequency generative artifacts.
+            <strong className="text-slate-200 block mb-0.5">Compression &amp; Editing:</strong> Lossy JPEG recompression, filters, and editing can affect predictions.
           </li>
           <li className="p-3 rounded-xl bg-slate-950/40 border border-slate-800/80">
-            <strong className="text-slate-200 block mb-0.5">Screenshots & Rescaling:</strong> Bilinear or nearest-neighbor screen resampling alters pixel-level gradients.
+            <strong className="text-slate-200 block mb-0.5">Screenshots &amp; Resizing:</strong> Screenshots and rescaling alter pixel-level gradients and detector signals.
           </li>
           <li className="p-3 rounded-xl bg-slate-950/40 border border-slate-800/80">
-            <strong className="text-slate-200 block mb-0.5">Post-Processing & Filters:</strong> Color grading, blur, noise injection, and sharpening can mimic natural photographic defects.
+            <strong className="text-slate-200 block mb-0.5">Model Score ≠ Proof:</strong> Model Score is statistical evidence, not definitive proof of authenticity.
           </li>
           <li className="p-3 rounded-xl bg-slate-950/40 border border-slate-800/80">
-            <strong className="text-slate-200 block mb-0.5">Small Sample Bias:</strong> Training a CNN from scratch on 1,600 samples produces higher false-positive rates on unseen out-of-domain categories.
+            <strong className="text-slate-200 block mb-0.5">From-Scratch CNN Limits:</strong> Custom CNN V2 achieved limited validation performance (57.57%) on 6,375 images.
           </li>
           <li className="p-3 rounded-xl bg-slate-950/40 border border-slate-800/80">
-            <strong className="text-slate-200 block mb-0.5">Adversarial Manipulation:</strong> Deliberate perturbations specifically designed to bypass linear boundary classifications.
+            <strong className="text-slate-200 block mb-0.5">Small Benchmark Size:</strong> The 20-image benchmark is small and does not establish real-world detector accuracy.
           </li>
         </ul>
 

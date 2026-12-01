@@ -1,154 +1,126 @@
-# DeepVision V2 — Comparative AI-Generated Image Detection Platform
+# DeepVision — AI-Generated Image Detection & Evaluation Platform
 
-An educational and university research web platform comparing **TWO fundamentally different machine learning approaches** for detecting AI-generated synthetic imagery:
-
-1. **Model A — Custom CNN (Trained From Scratch)**: A 4-stage convolutional neural network (389,153 parameters) designed and trained entirely from scratch on a curated 1,600-image dataset without any pretrained weights or transfer learning.
-2. **Model B — UniversalFakeDetect (Pretrained Baseline)**: The CVPR 2023 foundational architecture by Ojha et al., utilizing OpenAI's frozen **CLIP ViT-L/14** visual transformer backbone (304M+ parameters) coupled with a pretrained linear probe head.
-
----
-
-## The Central Research Question
-
-> *"How does a compact convolutional neural network trained strictly from scratch compare with a massive pretrained foundation model when identifying AI-generated images across unseen categories?"*
-
-DeepVision V2 answers this question through:
-- **Simultaneous Dual Inference**: Upload an image once to execute both models side-by-side, comparing raw logits, calibrated model scores, inference times, and consensus agreement.
-- **Controlled 20-Image Benchmark Experiment**: Evaluated on 10 authentic photographs and 10 synthetic images held out with **zero data leakage**.
-- **Empirical Metrics**: Side-by-side Accuracy, Precision, Recall, F1 scores, dual 2×2 Confusion Matrices, and interactive layer-by-layer architectural visualizations.
+## Overview
+**DeepVision** is an educational and research web application for detecting whether an uploaded image is **Likely Real** or **Likely AI-generated**, and for empirically comparing two fundamentally different visual detection paradigms:
+1. **Custom CNN V2 (Experimental Baseline — Trained From Scratch)**: A 2,796,161-parameter residual convolutional neural network with a high-pass noise-residual stem, designed and trained from random initialization on a leakage-free dataset.
+2. **UniversalFakeDetect (Pretrained Baseline)**: The published CVPR 2023 detector by Ojha et al., combining OpenAI's frozen **CLIP ViT-L/14** Vision Transformer backbone with a pretrained linear detection head (`fc_weights.pth`).
 
 ---
 
-## Architectural Comparison & Benchmark Results
-
-| Feature / Metric | Model A: Custom CNN | Model B: UniversalFakeDetect | Comparison / Takeaway |
-| :--- | :--- | :--- | :--- |
-| **Origin** | Trained from Scratch | Pretrained Foundation Baseline | Our model vs. Foundation model |
-| **Backbone Architecture** | 4-Stage ConvNet (Conv-BN-ReLU-Pool) | OpenAI CLIP ViT-L/14 (24 Transformer Layers) | Spatial feature hierarchy vs Self-attention |
-| **Parameters** | **389,153** (1.5 MB) | **304,000,000+** (~1.2 GB) | Custom CNN is **781× smaller** |
-| **Pretrained Weights** | **None** (Strictly zero transfer learning) | 400M internet image-text pairs (CLIP) | Task-specific training vs Foundational prior |
-| **Training Dataset** | 1,600 images (800 Real, 800 AI) | Trained on ProGAN (UnivFD head) | Compact academic training |
-| **Avg Inference Latency** | **10.2 ms** (CUDA) | **100.8 ms** (CUDA) | Custom CNN is **9.9× faster** |
-| **Benchmark Accuracy** | **50.0%** (10 / 20 correct) | **100.0%** (20 / 20 correct) | UnivFD demonstrates universal transfer |
-| **Precision (AI)** | 0.5000 | 1.0000 | Custom CNN exhibits false-positive tendency |
-| **Recall (Sensitivity)** | 0.8000 | 1.0000 | Custom CNN detects 8/10 AI samples |
-| **F1 Score** | 0.6154 | 1.0000 | Harmonic mean of precision & recall |
-| **Confusion Matrix** | `[[TN=2, FP=8], [FN=2, TP=8]]` | `[[TN=10, FP=0], [FN=0, TP=10]]` | See detailed breakdown below |
-
-### Key Scientific Finding
-- **UniversalFakeDetect** achieves 100% accuracy on out-of-domain categories because CLIP's 400M pretraining representations capture subtle statistical invariances that transfer seamlessly across generator architectures.
-- **Custom CNN** achieves ~10 ms inference and successfully captures generative artifacts (80% recall), but exhibits false positives on unseen natural photograph categories due to the sample efficiency limits of training from scratch on 1,600 images.
+## Research Question
+> *How does a custom CNN trained from scratch compare with a pretrained CLIP/UniversalFakeDetect detector when identifying AI-generated images?*
 
 ---
 
-## Dataset Integrity & Leakage Prevention
-
-To ensure strict academic validity, all image partitions are non-overlapping:
-
-- **Training Set** (`dataset/training/`): 1,600 images (800 Real + 800 AI across 10 non-person categories: *bicycle, bus, motorbike, sofa, train, tvmonitor, pottedplant, sheep, bottle, boat*).
-- **Validation Set** (`dataset/validation/`): 400 images (200 Real + 200 AI) used for early stopping and checkpointing.
-- **Held-Out Evaluation Set** (`dataset/real/`, `dataset/ai/`): Exactly **10 real** and **10 AI-generated** images.
-- **Zero-Leakage Verification**: SHA-256 hash checks confirmed **0 overlapping images** between training/validation and the 20 benchmark test samples. Documented in `dataset/training_metadata.json`.
+## Why This Is a Generative AI Project
+Generative models (GANs such as ProGAN/StyleGAN and diffusion models such as Stable Diffusion) leave subtle statistical, spectral, and structural artifacts during image synthesis. DeepVision investigates how different neural architectures—local high-frequency residual CNNs versus foundation Vision Transformers—detect synthetic imagery, and evaluates their generalization, latency, and failure modes.
 
 ---
 
 ## System Architecture
-
-```
-                          ┌─────────────────────────────────────────────────────────┐
-                          │                      User Browser                       │
-                          │   (React + Vite + Tailwind CSS + Interactive Canvases)  │
-                          └────────────────────────────┬────────────────────────────┘
-                                                       │ HTTP REST (JSON / Multipart)
-                                                       ▼
-                          ┌─────────────────────────────────────────────────────────┐
-                          │                     FastAPI Backend                     │
-                          │        (Asynchronous routes, CORS, Static Serving)      │
-                          └────────────────────────────┬────────────────────────────┘
-                                                       │
-                           ┌───────────────────────────┴───────────────────────────┐
-                           ▼                                                       ▼
-              ┌─────────────────────────┐                             ┌─────────────────────────┐
-              │   POST /predict/compare │                             │   GET /evaluate/compare │
-              └────────────┬────────────┘                             └────────────┬────────────┘
-                           │                                                       │
-                           ▼                                                       ▼
-              ┌─────────────────────────────────────────────────────────────────────────────────┐
-              │                    Preprocessing Pipeline (PIL & Torchvision)                   │
-              │             (RGB conversion, EXIF normalization, 224x224 Bicubic resize)        │
-              └────────────────────────────┬────────────────────────────────────────────────────┘
-                                           │
-                    ┌──────────────────────┴──────────────────────┐
-                    ▼                                             ▼
-       ┌───────────────────────────────┐             ┌───────────────────────────────┐
-       │     MODEL A: CUSTOM CNN       │             │   MODEL B: UNIVERSALFAKEDETECT│
-       │     (Trained from Scratch)    │             │      (Pretrained Baseline)    │
-       ├───────────────────────────────┤             ├───────────────────────────────┤
-       │ • Input: 3 x 224 x 224        │             │ • Input: 3 x 224 x 224        │
-       │ • ConvBlock 1: 3  -> 32  (112)│             │ • CLIP ViT-L/14 Backbone      │
-       │ • ConvBlock 2: 32 -> 64  (56) │             │ • 24 Transformer Layers       │
-       │ • ConvBlock 3: 64 -> 128 (28) │             │ • 16x16 Patch Embeddings      │
-       │ • ConvBlock 4: 128-> 256 (14) │             │ • 768-dim Visual Embedding    │
-       │ • Global Average Pooling (GAP)│             │ • UnivFD Linear Probe Head    │
-       │ • Dropout(0.4) + Linear(256->1│             │ • Scalar Logit -> Sigmoid     │
-       ├───────────────────────────────┤             ├───────────────────────────────┤
-       │ 389,153 params | ~10.2 ms     │             │ 304,000,000+ params | ~100 ms │
-       └───────────────┬───────────────┘             └───────────────┬───────────────┘
-                       │                                             │
-                       └──────────────────────┬──────────────────────┘
-                                              ▼
-                                 ┌─────────────────────────┐
-                                 │ Consensus & Comparison  │
-                                 │ • Dual Model Scores     │
-                                 │ • Agreement Status      │
-                                 │ • Latency & Activation  │
-                                 └─────────────────────────┘
-```
+- **Frontend**: React + Vite + Tailwind CSS + Recharts + Lucide icons, featuring interactive SVG/CSS neural-network visualizations for Custom CNN V2, UniversalFakeDetect, and Compare Mode.
+- **Backend**: FastAPI + Uvicorn + PyTorch (CUDA with automatic CPU fallback) + Pillow + scikit-learn.
+- **Single-Load Model Lifecycle**: Both Custom CNN V2 and UniversalFakeDetect load once at startup and run on the same validated uploaded image.
 
 ---
 
-## Technology Stack
+## Custom CNN V2
 
-- **Frontend**: React 18, Vite, Tailwind CSS, Lucide React icons, Recharts, React Router.
-- **Backend**: Python 3.10+, FastAPI, Uvicorn, Pydantic, Pillow, NumPy, Scikit-learn.
-- **Machine Learning**:
-  - PyTorch 2.x (CUDA with automated CPU fallback).
-  - OpenCLIP / CLIP ViT-L/14 visual encoder.
-  - UniversalFakeDetect linear head (`fc_weights.pth`).
-  - Custom CNN (`custom_cnn_best.pth`).
+### CNN Architecture
+Implemented in `backend/custom_cnn/model_v2.py` (`CustomCNNV2`):
+- **Input**: `224 × 224 × 3` RGB
+- **High-Pass Stem**: `hp = x - avg_pool2d(x, kernel=3)` concatenated with RGB (`6 × 224 × 224`) → `Conv3×3 (6→32) + BatchNorm + ReLU`
+- **4 Residual Stages** (`widths = (32, 64, 128, 256)`, `2 BasicBlocks` per stage, stride 2 downsampling at stages 2, 3, 4)
+- **Pooling & Classifier**: `AdaptiveAvgPool2d(1)` → `256-D` vector → `Dropout(0.3)` → `Linear(256, 1)` → raw logit → Sigmoid
+- **Total Parameters**: **2,796,161** (strictly from scratch; zero pretrained weights)
+
+### High-Pass Stem
+Computes `hp = x - blur(x)` using a parameter-free `3×3` average blur and concatenates it with the RGB channels so the first convolutional layer directly observes local high-frequency residual patterns.
+
+### Residual Connections
+Each `BasicBlock` computes `ReLU(BN(Conv(ReLU(BN(Conv(x))))) + shortcut(x))`, enabling stable gradient propagation across the 4 residual stages.
+
+### Training Dataset
+- **Source**: `dataset_v2` (ProGAN 20-category subset)
+- **Training images**: **6,375** (3,187 Real, 3,188 AI)
+- **Validation images**: **1,605** (803 Real, 802 AI)
+
+### Leakage Prevention
+Verified in `results/dataset_v2_verification.json`:
+- Exact SHA-256 overlap between train/val/benchmark = **0**
+- Perceptual dHash overlap between train/val/benchmark = **0**
+- The earlier V1 experiment (`custom_cnn_v1_contaminated.pth`) had evaluation leakage concerns and is preserved only as an invalidated historical artifact.
+
+### Training Procedure
+- **Script**: `backend/custom_cnn/train_v2.py`
+- **Optimizer**: AdamW (`lr = 1e-3`, Cosine schedule)
+- **Batch Size**: 32 | **Precision**: `bf16` autocast | **Loss**: `BCEWithLogitsLoss` | **Threshold**: `0.5`
+- **Duration**: ~18.2 minutes (1,093.19s), stopped at Epoch 20 under the `stopped_not_learning` rule (Best Epoch: **19**).
+
+### CNN Results
+- **Best Validation Accuracy**: **57.57%** (1,605 validation images)
+- **Best Validation Loss**: **0.6875**
+- **Real Accuracy**: **60.9%** | **AI Accuracy**: **54.2%**
+- **Precision**: **58.1%** | **Recall**: **54.2%** | **F1**: **56.1%**
+- **Validation Confusion Matrix**: `TN = 489`, `FP = 314`, `FN = 367`, `TP = 435`
+
+### Why CNN Performance Is Limited
+Learning generalizable synthetic-image artifacts directly from random initialization on ~6,375 images is challenging because pixel/residual statistics vary widely across object categories and compression levels without large-scale visual priors.
 
 ---
 
-## Installation & Setup
+## UniversalFakeDetect
 
-### Prerequisites
-- Python 3.10 or higher
-- Node.js 18 or higher & npm
-- NVIDIA GPU recommended (CUDA support detected automatically; runs smoothly on CPU)
+### CLIP ViT-L/14
+Uses OpenAI's pretrained `CLIP ViT-L/14` Vision Transformer (24 Transformer layers, 14×14 patches) with reference-exact preprocessing (`CenterCrop(224)` + CLIP normalization) to extract a **raw un-normalized 768-D visual representation**, followed by the pretrained linear classification head (`backend/weights/fc_weights.pth`).
 
-### 1. Clone the Repository
+---
+
+## Model Comparison & 20-Image Evaluation
+On the held-out 20-image benchmark (`10 Real + 10 AI-generated`, verified zero overlap with `dataset_v2`):
+
+| Model | Role | Validation / Benchmark | Precision | Recall | F1 | Avg Latency (CUDA) |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Custom CNN V2** | Experimental Baseline (From Scratch) | 57.57% val \| **45.0% (9/20)** benchmark | 0.4444 | 0.4000 | 0.4211 | **~16.1 ms** |
+| **UniversalFakeDetect** | Pretrained Baseline (CLIP ViT-L/14) | **100% (20/20)** on this 20-image benchmark | 1.0000 | 1.0000 | 1.0000 | ~88.6 ms |
+
+> *Note: This 20-image set is a small experimental benchmark and does not establish real-world detector accuracy.*
+
+---
+
+## Dynamic Neural-Network Visualization
+The **Models** page (`/models`) provides interactive React/SVG visualizations for:
+- **Custom CNN V2**: 9-stage pipeline with High-Pass Stem, stacked feature maps (`Spatial Resolution ↓, Feature Depth ↑`), animated Residual Block (Main + Skip path), Layer Inspector, `Play / Pause / Step / Restart`, `0.5×–2×` speed, and `Presentation Mode`.
+- **UniversalFakeDetect**: 9-stage Transformer pipeline with 16×16 patch grid overlay, positional embeddings, conceptual self-attention arcs, 24-block ViT stack, 768-D representation, and UnivFD Linear Head.
+- **Compare Mode**: Branches one uploaded image simultaneously into both pipelines and reveals real backend Model Scores and `Models Agree / Disagree`.
+
+---
+
+## API
+- `GET /health` — Backend status and compute device (`cuda` / `cpu`)
+- `GET /models` — Metadata and specs for Custom CNN V2 and UniversalFakeDetect
+- `GET /training/history` — Custom CNN V2 epoch history (`results/cnn_training_history_v2.json`)
+- `POST /predict/custom-cnn` — Custom CNN V2 inference
+- `POST /predict/univfd` — UniversalFakeDetect inference
+- `POST /predict/compare` & `POST /predict` — Dual-model inference + agreement
+- `GET /evaluate/compare`, `POST /evaluate/compare`, `GET /evaluation` — 20-image benchmark evaluation
+
+---
+
+## Frontend
+React 18, Vite, Tailwind CSS, React Router, Recharts, Lucide React.
+Navigation: `HOME`, `DETECTOR`, `MODELS`, `EVALUATION`, `HOW IT WORKS`.
+
+---
+
+## Installation
+
+### Backend
 ```bash
-git clone https://github.com/your-username/deepvision.git
-cd deepvision
-```
-
-### 2. Backend Setup
-```bash
-# Create and activate virtual environment
-python -m venv venv
-# On Windows:
-.\venv\Scripts\activate
-# On Linux / macOS:
-# source venv/bin/activate
-
-# Install Python dependencies
 pip install -r backend/requirements.txt
 ```
 
-Verify backend weights exist:
-- `backend/weights/fc_weights.pth` (UnivFD pretrained head)
-- `backend/weights/custom_cnn_best.pth` (Our trained CNN weights)
-
-### 3. Frontend Setup
+### Frontend
 ```bash
 cd frontend
 npm install
@@ -157,67 +129,26 @@ cd ..
 
 ---
 
-## Running the Application
-
-### Option A: Development Mode (Two Terminals)
-
-**Terminal 1 — Backend:**
+## Running Backend
 ```bash
-# From workspace root
-uvicorn backend.main:app --host 127.0.0.1 --port 8000 --reload
+uvicorn backend.main:app --host 127.0.0.1 --port 8000
 ```
-API Documentation will be live at `http://127.0.0.1:8000/docs`.
 
-**Terminal 2 — Frontend:**
+## Running Frontend
 ```bash
 cd frontend
 npm run dev
 ```
-Open `http://localhost:5173` in your browser.
+Open `http://localhost:5173`.
 
 ---
 
-## Retraining the Custom CNN from Scratch
+## Limitations
+- No detector works reliably on every generator; unseen generators can cause false negatives.
+- Compression, editing, screenshots, and resizing can alter detector signals.
+- **Model Score** is statistical evidence, not proof of authenticity.
+- Custom CNN V2 achieved limited validation performance (57.57%).
+- The 20-image benchmark is small and does not establish real-world accuracy.
 
-If you wish to re-run the training pipeline:
-
-```bash
-# Re-run training from scratch (15 epochs)
-python -m backend.custom_cnn.train
-
-# Output artifacts will be saved to:
-# - backend/weights/custom_cnn_best.pth
-# - results/cnn_training_history.json
-```
-
----
-
-## API Endpoints
-
-### Inference
-- `POST /predict/compare`: Uploads an image and runs **both models** simultaneously. Returns scores, logits, latency, and consensus agreement.
-- `POST /predict/custom-cnn`: Runs Custom CNN inference only (optionally returns intermediate feature map activations with `?include_activations=true`).
-- `POST /predict/univfd`: Runs UniversalFakeDetect inference only.
-- `POST /predict`: Default endpoint (executes both models).
-
-### Evaluation
-- `GET /evaluate/compare`: Returns comparative benchmark metrics across the 20 held-out images.
-- `POST /evaluate/compare`: Triggers a live re-evaluation of both models over the 20 benchmark images.
-- `GET /training/history`: Returns epoch-by-epoch loss and accuracy curves for the Custom CNN training run.
-- `GET /models`: Returns full architectural specifications and parameter counts for both models.
-- `GET /health`: Returns backend status, device info (`cuda` or `cpu`), and model readiness.
-
----
-
-## Ethical Standards & Responsible AI
-
-- **Defensive Inspection Only**: DeepVision is built purely as a diagnostic tool. It contains **no generation code, face swapping, or impersonation tools**.
-- **Probabilistic Evidence**: All predictions represent statistical evidence (`"Likely Real"` / `"Likely AI-generated"`) and must never be treated as absolute legal or forensic proof.
-- **Privacy First**: All benchmark evaluation images depict non-sensitive subjects (animals, transport, architecture, interior furniture) to uphold strict privacy standards.
-
----
-
-## License
-
-This project is licensed under the MIT License for educational and academic research use.
-UniversalFakeDetect weights and CLIP ViT-L/14 are subject to their respective open-source licenses (Ojha et al., CVPR 2023 / OpenAI).
+## Ethical Use
+DeepVision is strictly an educational and research detection platform. It does **not** perform face swapping, deepfake generation, or impersonation of real people.

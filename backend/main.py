@@ -271,8 +271,8 @@ def model_info():
 
 @app.get("/training/history", tags=["Models"])
 def get_training_history():
-    """Returns the recorded epoch metrics and training progression for the Custom CNN."""
-    history_path = os.path.join(ROOT_DIR, "results", "cnn_training_history.json")
+    """Returns the recorded epoch metrics and training progression for Custom CNN V2."""
+    history_path = os.path.join(ROOT_DIR, "results", "cnn_training_history_v2.json")
     if os.path.exists(history_path):
         with open(history_path, "r", encoding="utf-8") as f:
             return json.load(f)

@@ -82,8 +82,12 @@ export default function Navbar() {
                   backendStatus.online ? 'bg-emerald-400 animate-pulse' : 'bg-rose-400'
                 }`}
               />
-              <span className="capitalize">
-                {backendStatus.online ? `${backendStatus.device} Online` : 'Offline'}
+              <span className="uppercase tracking-wider">
+                {backendStatus.online
+                  ? backendStatus.device?.toLowerCase().includes('cuda')
+                    ? 'CUDA READY'
+                    : 'CPU MODE'
+                  : 'BACKEND OFFLINE'}
               </span>
             </div>
           </div>
@@ -127,7 +131,11 @@ export default function Navbar() {
                 backendStatus.online ? 'text-emerald-400' : 'text-rose-400'
               }`}
             >
-              {backendStatus.online ? `Online (${backendStatus.device})` : 'Offline'}
+              {backendStatus.online
+                ? backendStatus.device?.toLowerCase().includes('cuda')
+                  ? 'CUDA READY'
+                  : 'CPU MODE'
+                : 'BACKEND OFFLINE'}
             </span>
           </div>
         </div>
